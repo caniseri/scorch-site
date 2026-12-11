@@ -37,7 +37,7 @@ function mount(root) {
             "</a>"
       }</div>
     ${detailed ? '<div class="chase-results"><table><caption>Example finish order</caption><thead><tr><th scope="col">Place</th><th scope="col">Runner</th><th scope="col">Run time</th><th scope="col">Finish gap</th></tr></thead><tbody></tbody></table><p class="fine">Run time starts at each runner\'s own start. Finish gap is measured behind the winner.</p></div>' : ""}
-    <p class="example-note">Illustrative race. Fictional runners. The flame explains the lead; it is not live app tracking.</p>`;
+    <p class="example-note">Illustrative race. Fictional runners. The flame is coming soon to the app; today the live screen marks the Leader.</p>`;
   const svg = scene.querySelector(".chase-course"),
     caption = scene.querySelector("[data-outcome]");
   const playButton = scene.querySelector("[data-play]"),

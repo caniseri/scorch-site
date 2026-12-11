@@ -41,73 +41,64 @@ Use a real approved QA invitation separately for native app/auth handoff.
 
 ## Artwork Provenance
 
-The screen plates in assets/screens/ are illustrative component previews with
-synthetic data, not live races, real runners or device screenshots. They do
-not claim that a specific TestFlight or Play build is available.
+The screen plates in assets/screens/ (app-*.webp) are illustrative renders of
+the app's December 2026 redesign, with synthetic data and fictional runners
+(Ava, Ben, Cleo, You). They are not live races, real runners or device
+screenshots, and they do not claim that a specific TestFlight or Play build is
+available. Can approved publishing them on 11 Dec 2026, ahead of the redesign
+reaching every testers' build. Replace each one with a 2x capture of the app's
+own preview scenario once the matching package is merged in caniseri/scorch.
 
-Source: caniseri/scorch at commit 75e0cda2fd96cd42cd5ab1d09df4bb7136c486d8
-(branch codex/option-6-visual-refresh), rendered by the dev-only preview
-harness in tools/preview (Vite, http://127.0.0.1:5173). Component content was
-not edited.
+Source: the Catchfire design canvas (Claude artifact a9f57a8a), boards on the
+"Phase 2 stills", "Phase 3: hosting and Find" and "Package 5a" pages, rendered
+at 390 CSS px wide and deviceScaleFactor 2 in the artifact viewer. Rows were
+cropped by measured content bands; the start line, recording and result
+plates join the top of the screen to its bottom action row, dropping the empty
+middle. Two designer notes on the canvas (the reserved flame-chase areas on
+Recording and Result) are cropped out and never shown. The result plate's
+pace reads 8:21 /mi (25:56 over 3.107 mi); the canvas board still reads 8:22
+and needs the same fix. The Find plate's first row reads Central Park 5K, 4 of 8
+joined, hosted by Ava, so the five opening plates tell one race. Each is resized with Lanczos and saved as WebP at
+quality 86:
 
-Capture settings: headless Chromium, deviceScaleFactor 3, dark colour scheme,
-locale en-US, time zone America/New_York, clock fixed at
-2026-10-10T07:41:00-04:00 so relative start times read as one morning.
+| File | Canvas board | Rows (2x px) | Size |
+| --- | --- | --- | --- |
+| app-find | FindRaces | 60-1145 | 540 x 751 |
+| app-your-start | RaceDetails | 30-1115 | 540 x 751 |
+| app-start-line | StartLine | 50-840 + 1360-1655 | 540 x 751 |
+| app-chase | Live | 40-880 + 1395-1640 | 540 x 751 |
+| app-result | ResultFinal | 70-1040 + 1516-1631 | 540 x 751 |
+| app-solo | StillFirstVisitDark | 210-1380 | 720 x 1080 |
+| app-invitation | Invitation | 195-1365 | 720 x 1080 |
+| app-hosting | P5aCreated | 120-1290 | 720 x 1080 |
+| app-race-details | RaceDetails | 60-1510 | 720 x 1338 |
+| app-full-results | FullResults | 60-1150 | 720 x 1006 |
 
-- Full screen: /option6.html?screen=find at a 402 x 874 viewport, element
-  .option6-device with .option6-status and the review toolbar hidden.
-  Cropped to the content between the app header and the tab bar.
-- Components: /?scenario=NAME&capture=1 at 440 CSS px wide, with 24px / 20px
-  padding added around main.capture so content does not touch the plate edge.
-  Scenarios: race-day, recording, final, upcoming, countdown,
-  start-line, field-progress, under-review, just-run-finished, all-runners,
-  manage-rules-fair.
-
-Each capture is cropped to its content box (measured from the pixels), then
-given 20 CSS px of even padding top and bottom in its own background, so no
-frame shows a large empty area. Component captures already carry 20px side
-padding. The five opening film-strip plates share one frame (440 x 612 CSS px,
-or 402 x 559 for the Find screen), with content centred; fuller screens were
-chosen so that frame stays filled. Each is resized with Lanczos and saved as
-WebP at quality 82:
-
-| File | Source | Content rows (CSS px) | Frame (CSS px) | Size |
-| --- | --- | --- | --- | --- |
-| strip-find | screen=find | 77-577 | 402 x 559 | 540 x 751 |
-| strip-start | race-day | 24-576 | 440 x 612 | 540 x 751 |
-| strip-line | start-line | 43-553 | 440 x 612 | 540 x 751 |
-| strip-chase | recording | 24-596 | 440 x 612 | 540 x 751 |
-| strip-result | final | 24-561 | 440 x 612 | 540 x 751 |
-| race-start | race-day | 24-576 | 440 x 592 | 720 x 969 |
-| race-result | final | 24-697 | 440 x 713 | 720 x 1167 |
-| step-start | upcoming | 24-291 | 440 x 307 | 720 x 502 |
-| step-countdown | countdown | 43-438 | 440 x 435 | 720 x 712 |
-| step-line | start-line | 43-553 | 440 x 550 | 720 x 900 |
-| step-chase | field-progress | 45-379 | 440 x 374 | 720 x 612 |
-| step-result | under-review | 24-608 | 440 x 624 | 720 x 1021 |
-| way-solo | just-run-finished | 11-454 | 440 x 483 | 720 x 790 |
-| way-race | all-runners | 67-333 | 440 x 306 | 720 x 501 |
-| way-host | manage-rules-fair | 44-307 | 440 x 303 | 720 x 496 |
-
-Every file is under 25 KB. Images are served at or above twice their displayed
-CSS size. The previous assets/product/ PNGs were removed once nothing used them.
-
-Known harness defects, avoided rather than shown: the full Race detail screen
-hides "2 min after the first runner" and "Check recording before you run"
-under its fixed action panel; the just-run-finished fixture clips "You showed
-up. This effort is now in your solo history" under its fixed buttons; the
-solo fixture shows race-only stats (Gap to winner, Head start, Finishers) on a
-solo result; the full Profile screen uses "verified" wording; the find-*
-component scenarios render a placeholder header.
+Every file is under 30 KB. The course map shows a real NYC route (Central
+Park, West Drive) as a fictional friends' race; it is not an official event
+and makes no claim that the course is a preset in store builds.
 
 Icons are a vendored subset of Lucide, with its license in assets. Fonts are
 self-hosted. No third-party analytics or scripts were added.
+
+
+### First-race steps on /invite/ (assets/first-race/)
+
+The five pictures in assets/first-race/ are design renders. Claude drew them on
+the Catchfire design canvas ("First race guide" page, component GuidePictures,
+site frame) to match the app's planned guide. They are used on /invite/ and in
+Home's race-day steps. Can approved publishing them on 11 Dec 2026. When the
+app's `race-guide-picture` preview scenario lands in caniseri/scorch, replace
+each file with a 2x WebP capture of it (steps 1 to 5, dark theme) and record
+the commit, URLs and sizes here. Synthetic data and fictional runners only.
 
 ## Scope Limits
 
 The flame chase uses fictional runners and per-kilometre splits, not race
 predictions, GPS positions or a guarantee of equal finishes. It explains the
-leader; it does not advertise a shipped native flame-tracking feature. The
+leader; it does not advertise a shipped native flame-tracking feature. Every
+place the chase appears carries a "Coming soon" tag saying the app shows the
+Leader and estimated gaps today (Can's decision, 11 Dec 2026). The
 homepage has a compact replay; How It Works adds chapters and finish results.
 The flame changes only on a lead change and stays with the first finisher.
 Individual run times do not determine fair-start placing.
