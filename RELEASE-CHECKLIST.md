@@ -103,6 +103,17 @@ component scenarios render a placeholder header.
 Icons are a vendored subset of Lucide, with its license in assets. Fonts are
 self-hosted. No third-party analytics or scripts were added.
 
+
+### First-race steps on /invite/ (assets/first-race/)
+
+The five pictures in assets/first-race/ are TEMPORARY. Claude drew them on the
+Catchfire design canvas ("First race guide" page, component GuidePictures,
+site frame) to match the app's planned guide. They are not yet captures of the
+app. Before this section is merged, replace each file with a 2x WebP capture of
+the app's `race-guide-picture` preview scenario (steps 1 to 5, dark theme) from
+caniseri/scorch, and record the commit, URLs and sizes here. Synthetic data and
+fictional runners only.
+
 ## Scope Limits
 
 The flame chase uses fictional runners and per-kilometre splits, not race

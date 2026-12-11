@@ -124,3 +124,66 @@
     font-size: 17px;
   }
 }
+.first-race-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+.first-race {
+  border-top: 1px solid var(--edge);
+  margin-top: 48px;
+  padding-top: 40px;
+}
+.first-race h2 {
+  text-wrap: balance;
+}
+.first-race-lead {
+  margin: 14px 0 8px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.first-race-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.first-race-step {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.first-race-step img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.first-race-step h3 {
+  margin: 10px 0 8px;
+  font-size: 22px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.first-race-step p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.first-race-step .fine {
+  margin-top: 8px;
+}
+.first-race-caption {
+  margin-top: 20px;
+}
+@media (max-width: 700px) {
+  .first-race-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .first-race-step img {
+    max-width: 350px;
+  }
+}

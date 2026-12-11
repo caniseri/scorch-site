@@ -56,6 +56,26 @@
       "name": "Paid races, payouts, Weekly and rides",
       "state": "not-promoted",
       "scope": "Not part of the current free running beta promise."
+    },
+    {
+      "name": "Race reminders",
+      "state": "implemented",
+      "scope": "Optional, turned on by the runner; a reminder 15 minutes before their start, and result updates."
+    },
+    {
+      "name": "Screen-lock recording",
+      "state": "implemented",
+      "scope": "Background location so a race records with the phone in a pocket; recording only begins when the race starts."
+    },
+    {
+      "name": "Armed start",
+      "state": "implemented",
+      "scope": "On free scheduled races, I'm ready arms the start at the start line; the clock starts at the runner's assigned start."
+    },
+    {
+      "name": "Finish and review",
+      "state": "implemented",
+      "scope": "The finish is saved when the runner reaches it; the time shows at once, and a place is given when the review is complete."
     }
   ]
 }

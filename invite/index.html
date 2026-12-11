@@ -13,7 +13,7 @@
     />
     <link rel="icon" href="/assets/icon.png" />
     <link rel="stylesheet" href="/styles.css?v=20261009" />
-    <link rel="stylesheet" href="/invite/invite.css?v=20260928" />
+    <link rel="stylesheet" href="/invite/invite.css?v=20261211" />
     <script type="module" src="/site.mjs?v=20261009"></script>
     <script type="module" src="/invite/invite.mjs?v=20260928"></script>
   </head>
@@ -98,6 +98,9 @@
           <a class="text-link" href="/#beta"
             >Need the app? Request beta access</a
           >
+          <a class="text-link first-race-link" href="#first-race"
+            >First race? See the five steps</a
+          >
         </div>
         <section class="pace-preview" id="pace-preview">
           <h2 id="pace-heading">Preview your fair start</h2>
@@ -143,6 +146,104 @@
         <p id="same-start-note" class="fine" hidden>
           No pace is needed for this unrestricted Same start race.
         </p>
+        <section
+          class="first-race"
+          id="first-race"
+          aria-labelledby="first-race-title"
+        >
+          <span class="eyebrow">Your first race</span>
+          <h2 id="first-race-title">
+            Five steps from this link to your result.
+          </h2>
+          <p class="first-race-lead">
+            The same five steps appear in the app after you join.
+          </p>
+          <ol class="first-race-steps">
+            <li class="first-race-step">
+              <img
+                src="/assets/first-race/step-1-join.webp"
+                width="350"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                alt="Fair start: Ava starts at 8:01, you at 8:03 and Cleo at 8:05, and all three race to the same finish line."
+              />
+              <div>
+                <span class="label">Step 01</span>
+                <h3>Join with your pace</h3>
+                <p>Your start time comes from a recent 5K time. Slower paces start first, so everyone races for the same finish.</p>
+                <p class="fine">Use a recent effort, not a goal pace.</p>
+              </div>
+            </li>
+            <li class="first-race-step">
+              <img
+                src="/assets/first-race/step-2-get-ready.webp"
+                width="350"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                alt="Before race day: race reminders are on and screen-lock recording is allowed."
+              />
+              <div>
+                <span class="label">Step 02</span>
+                <h3>Get ready at home</h3>
+                <p>Turn on race reminders and allow screen-lock recording before race day. Then race morning has nothing to set up.</p>
+                <p class="fine">Recording only begins when your race starts.</p>
+              </div>
+            </li>
+            <li class="first-race-step">
+              <img
+                src="/assets/first-race/step-3-start.webp"
+                width="350"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                alt="At the start line: your start is 8:03 AM. Tap I'm ready. Your clock starts at 8:03 AM."
+              />
+              <div>
+                <span class="label">Step 03</span>
+                <h3>At the start, tap I'm ready</h3>
+                <p>Be at the meeting point a few minutes early. Tap I'm ready, and your clock starts at your start time.</p>
+                <p class="fine">Once your clock is running, put your phone away.</p>
+              </div>
+            </li>
+            <li class="first-race-step">
+              <img
+                src="/assets/first-race/step-4-run.webp"
+                width="350"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                alt="On the course: Cleo, Ben, you and Ava are spread along the same route, all heading for the same finish."
+              />
+              <div>
+                <span class="label">Step 04</span>
+                <h3>Run and chase</h3>
+                <p>Everyone runs the same course. Catch the runners who started ahead of you, and hold off the ones behind.</p>
+                <p class="fine">Catchfire saves your run when you reach the finish.</p>
+              </div>
+            </li>
+            <li class="first-race-step">
+              <img
+                src="/assets/first-race/step-5-result.webp"
+                width="350"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                alt="Your result: first under review with your time, 25:56. Then final: 2nd of 4."
+              />
+              <div>
+                <span class="label">Step 05</span>
+                <h3>Your result</h3>
+                <p>Your time shows as soon as you finish. A place is given when the review is complete.</p>
+                <p class="fine">Then share it, or set up a rematch.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="label first-race-caption">
+            Illustrative screens &middot; Fictional runners
+          </p>
+        </section>
       </section>
     </main>
     <footer class="footer">
