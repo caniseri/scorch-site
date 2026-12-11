@@ -41,56 +41,48 @@ Use a real approved QA invitation separately for native app/auth handoff.
 
 ## Artwork Provenance
 
-The screen plates in assets/screens/ (app-*.webp) are illustrative renders of
-the app's December 2026 redesign, with synthetic data and fictional runners
-(Ava, Ben, Cleo, You). They are not live races, real runners or device
-screenshots, and they do not claim that a specific TestFlight or Play build is
-available. Can approved publishing them on 11 Dec 2026, ahead of the redesign
-reaching every testers' build. Replace each one with a 2x capture of the app's
-own preview scenario once the matching package is merged in caniseri/scorch.
+The screen plates in assets/screens/ use synthetic races and fictional
+runners. They illustrate the December 2026 redesign, not a particular store
+build. The course artwork is the illustrated West Drive map from the Phase 2
+First Visit dark canvas (390 pt, 3x, crop x=20 y=139 w=350 h=220). It is
+not a map tile or an event listing.
 
-Source: the Catchfire design canvas (Claude artifact a9f57a8a), boards on the
-"Phase 2 stills", "Phase 3: hosting and Find" and "Package 5a" pages, rendered
-at 390 CSS px wide and deviceScaleFactor 2 in the artifact viewer. Rows were
-cropped by measured content bands; the start line, recording and result
-plates join the top of the screen to its bottom action row, dropping the empty
-middle. Two designer notes on the canvas (the reserved flame-chase areas on
-Recording and Result) are cropped out and never shown. The result plate's
-pace reads 8:21 /mi (25:56 over 3.107 mi); the canvas board still reads 8:22
-and needs the same fix. The Find plate's first row reads Central Park 5K, 4 of 8
-joined, hosted by Ava, so the five opening plates tell one race. Each is resized with Lanczos and saved as WebP at
-quality 86:
+Capture each screen in dark mode at 390 CSS px wide, separately at 2x and 3x.
+Encode each PNG directly to lossless WebP: 780 px at the original path and
+1170 px with the -1170 suffix. Keep both crops identical in CSS coordinates.
+Use the existing sizes and srcset on Home and Demo. Never enlarge a previous
+WebP. The short plates omit intervening content to pair the main numbers
+with the corresponding action, as in the previous illustrations.
 
-| File | Canvas board | Rows (2x px) | Size |
-| --- | --- | --- | --- |
-| app-find | FindRaces | 60-1145 | 540 x 751 |
-| app-your-start | RaceDetails | 30-1115 | 540 x 751 |
-| app-start-line | StartLine | 50-840 + 1360-1655 | 540 x 751 |
-| app-chase | Live | 40-880 + 1395-1640 | 540 x 751 |
-| app-result | ResultFinal | 70-1040 + 1516-1631 | 540 x 751 |
-| app-solo | StillFirstVisitDark | 210-1380 | 720 x 1080 |
-| app-invitation | Invitation | 195-1365 | 720 x 1080 |
-| app-hosting | P5aCreated | 120-1290 | 720 x 1080 |
-| app-race-details | RaceDetails | 60-1510 | 720 x 1338 |
-| app-full-results | FullResults | 60-1150 | 720 x 1006 |
+| Screen | Source | Height at 390 pt |
+| --- | --- | --- |
+| Find | Website illustration based on FindRaces, app type and Lucide icons | 542 |
+| Your start / Race details | Website illustrations based on RaceDetails, shared map and reference start | 542 / 755 |
+| Start line / Recording | App preview fa678eb, packages.html?scene=start&sample=normal and scene=live&sample=peers | 542 |
+| Result / Full results | App preview fa678eb, scene=after, sample=final and table | 542 / 586 |
+| Solo | App preview bfba901, scene=home&sample=first | 612 |
+| Invitation / Hosting | App preview bfba901, scene=setup-package, samples D and C | 612 |
 
-Every file is under 30 KB. The course map shows a real NYC route (Central
-Park, West Drive) as a fictional friends' race; it is not an official event
-and makes no claim that the course is a preset in store builds.
+For the synthetic scenes, set New York time to 8:01:18 AM on 10 Dec 2026.
+Website-only fixture inputs: shared illustrated course instead of a native
+map, fictional non-testing course for Solo, Ava as inviter, Central Park 5K,
+eight places for the host view, and Ava named in the full results summary.
+Keep the live pace in the alt text aligned with the preview (8:22/mi).
+Replace the Find and Race details illustrations when their matching app
+scenarios are ready. Keep the fictional-runner captions visible.
 
-Icons are a vendored subset of Lucide, with its license in assets. Fonts are
-self-hosted. No third-party analytics or scripts were added.
+### First-race steps
 
+Home and /invite/ share five lossless 1050 x 600 WebPs. Source: app preview
+8d2f706, /?scenario=race-guide-picture&step=1&theme=dark&capture=1 through
+step=5 at 350 x 200 CSS px, 3x. The full set is under 55 KB. Limit the
+largest displayed width to 350 CSS px.
 
-### First-race steps on /invite/ (assets/first-race/)
-
-The five pictures in assets/first-race/ are design renders. Claude drew them on
-the Catchfire design canvas ("First race guide" page, component GuidePictures,
-site frame) to match the app's planned guide. They are used on /invite/ and in
-Home's race-day steps. Can approved publishing them on 11 Dec 2026. When the
-app's `race-guide-picture` preview scenario lands in caniseri/scorch, replace
-each file with a 2x WebP capture of it (steps 1 to 5, dark theme) and record
-the commit, URLs and sizes here. Synthetic data and fictional runners only.
+Check Home, Demo and the local fair invitation at 320, 390, 430, 768, 1024
+and 1440 px. Inspect the actual selected resource at 2x and 3x: its encoded
+width must cover the displayed content width times devicePixelRatio. Check
+for clipped text, cut-off chart marks and extra map pins. Keep Home under
+1 MB with all lazy images loaded.
 
 ## Scope Limits
 
