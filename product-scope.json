@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-09-28",
+  "reviewed": "2026-12-11",
   "distribution": "Invitation-only beta; request platform access. Do not infer installed-build availability from production flags.",
   "capabilities": [
     {
@@ -15,7 +15,7 @@
     {
       "name": "Fair start",
       "state": "implemented",
-      "scope": "Pace-adjusted personal start; recent 5K pace required."
+      "scope": "Pace-adjusted personal start; a recent 5K time is asked for at join when none is saved."
     },
     {
       "name": "Same start",
@@ -76,6 +76,16 @@
       "name": "Finish and review",
       "state": "implemented",
       "scope": "The finish is saved when the runner reaches it; the time shows at once, and a place is given when the review is complete."
+    },
+    {
+      "name": "Distance units",
+      "state": "implemented",
+      "scope": "Miles or kilometres, chosen in Settings."
+    },
+    {
+      "name": "Flame chase",
+      "state": "planned",
+      "scope": "Coming soon. Shown on the site only as a labelled illustration; today the live screen marks the Leader with estimated gaps."
     }
   ]
 }

@@ -27,23 +27,23 @@
 /* Tokens */
 :root {
   color-scheme: dark;
-  --bg: #090a0d;
-  --panel: #15161a;
-  --deep: #101115;
-  --edge: #2b2d34;
-  --text: #f1eee9;
-  --soft: #c1bec5;
-  --muted: #96949b;
-  --ember: #ff4f1f;
-  --ember-hover: #ff6a40;
-  --bone: #f1eee9;
-  --ink: #090a0d;
+  --bg: #101010;
+  --panel: #1a1a1a;
+  --deep: #141414;
+  --edge: #2a2a2a;
+  --text: #f5f5f5;
+  --soft: #b0b0b0;
+  --muted: #8f8f8f;
+  --ember: #ff5500;
+  --ember-hover: #ff6e26;
+  --bone: #f5f5f5;
+  --ink: #101010;
   --focus: var(--ember);
-  /* Data colours: app screens, the flame chase and the invite preview only. */
-  --cyan: #7cc7de;
-  --amber: #ffc247;
-  --green: #52d273;
-  --red: #ff6b6b;
+  /* Data colours, as in the app: runners, the flame chase and the invite preview only. */
+  --violet: #cbb9ff;
+  --amber: #e4c278;
+  --rose: #e7aacb;
+  --ok: #91dfb8;
   --gutter: clamp(20px, 5vw, 96px);
   --gap: 24px;
   --section: clamp(96px, 14vw, 200px);
@@ -52,15 +52,22 @@
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 /* Bone sections redefine the same tokens, so every component follows. */
+/* Values from the app's daylight theme. */
 .bone {
-  --bg: #f1eee9;
-  --panel: #e7e3dd;
-  --deep: #e7e3dd;
-  --edge: #cbc6bf;
-  --text: #090a0d;
-  --soft: #37353b;
-  --muted: #5c5a61;
-  --focus: #090a0d;
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --deep: #ebebeb;
+  --edge: #e0e0e0;
+  --text: #141414;
+  --soft: #4a4a4a;
+  --muted: #5c5c5c;
+  --ember: #f75200;
+  --ember-hover: #e04a00;
+  --violet: #6249a0;
+  --amber: #80600b;
+  --rose: #90436f;
+  --ok: #15583e;
+  --focus: #141414;
   background: var(--bg);
   color: var(--text);
 }
@@ -208,8 +215,8 @@ p + p {
 .ember {
   color: var(--ember);
 }
-.cyan {
-  color: var(--cyan);
+.violet {
+  color: var(--violet);
 }
 .amber {
   color: var(--amber);
@@ -502,7 +509,7 @@ p + p {
     Space,
     sans-serif;
   letter-spacing: 0.01em;
-  color: #2a2c33;
+  color: #262626;
   white-space: nowrap;
   user-select: none;
 }
@@ -562,7 +569,7 @@ p + p {
   height: auto;
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  background: #090a0d;
+  background: #101010;
 }
 .caption {
   margin-top: 24px;

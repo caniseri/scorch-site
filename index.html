@@ -8,7 +8,7 @@
       name="description"
       content="Run solo, chase a goal or your previous effort, and organize free running races with fair or same starts. Request Catchfire beta access for iPhone or Android."
     />
-    <meta name="theme-color" content="#090A0D" />
+    <meta name="theme-color" content="#101010" />
     <meta name="referrer" content="no-referrer" />
     <link rel="canonical" href="https://catchfire.run/" />
     <meta property="og:title" content="Catchfire | Run solo. Race others." />
@@ -49,10 +49,10 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles.css?v=20261009" />
-    <script src="/site.mjs?v=20261009" type="module"></script>
-    <link rel="stylesheet" href="/race-demo.css?v=20261009" />
-    <script src="/race-demo.mjs?v=20261009" type="module"></script>
+    <link rel="stylesheet" href="/styles.css?v=20261211" />
+    <script src="/site.mjs?v=20261211" type="module"></script>
+    <link rel="stylesheet" href="/race-demo.css?v=20261211" />
+    <script src="/race-demo.mjs?v=20261211" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -119,11 +119,11 @@
                 </figcaption>
                 <img
                   class="plate"
-                  src="/assets/screens/strip-find.webp"
+                  src="/assets/screens/app-find.webp"
                   width="540"
                   height="751"
                   decoding="async"
-                  alt="Find screen with three fictional races nearby, each with date, distance, start style and runner count."
+                  alt="Find screen with two fictional races this week, including the Central Park 5K hosted by Ava, each with its day, time, distance and runners joined."
                 />
               </figure>
             </li>
@@ -134,11 +134,11 @@
                 </figcaption>
                 <img
                   class="plate"
-                  src="/assets/screens/strip-start.webp"
+                  src="/assets/screens/app-your-start.webp"
                   width="540"
                   height="751"
                   decoding="async"
-                  alt="Race day card for a fictional 5 km race: 20 minutes until your start at 8:01 AM, readiness checks and the start order."
+                  alt="Race details for a fictional 5K: the course map with the meeting point and finish, hosted by Ava, and your start at 8:03 AM."
                 />
               </figure>
             </li>
@@ -149,11 +149,11 @@
                 </figcaption>
                 <img
                   class="plate"
-                  src="/assets/screens/strip-line.webp"
+                  src="/assets/screens/app-start-line.webp"
                   width="540"
                   height="751"
                   decoding="async"
-                  alt="Start line screen: 0:20 until your start at 6:00 PM, readiness checks, other runners&rsquo; start times and Waiting for your start."
+                  alt="Start line: your start at 8:03 AM, in 1:42. Location, GPS and recording are ready, and an I&rsquo;m ready button says your clock starts at 8:03 AM."
                 />
               </figure>
             </li>
@@ -164,11 +164,11 @@
                 </figcaption>
                 <img
                   class="plate"
-                  src="/assets/screens/strip-chase.webp"
+                  src="/assets/screens/app-chase.webp"
                   width="540"
                   height="751"
                   decoding="async"
-                  alt="Recording screen: race time 5:42, 1 km covered, live position 12th of 120, and the projected order with estimated gaps."
+                  alt="Recording screen: race time 6:48, 0.81 of 3.1 miles at 8:24 per mile, and course progress with 2.29 miles to go."
                 />
               </figure>
             </li>
@@ -179,11 +179,11 @@
                 </figcaption>
                 <img
                   class="plate"
-                  src="/assets/screens/strip-result.webp"
+                  src="/assets/screens/app-result.webp"
                   width="540"
                   height="751"
                   decoding="async"
-                  alt="Final result for a fictional runner: 2nd of 6 in 25:42, 0:09 behind River, with distance, gap, head start and finishers."
+                  alt="Final result for a fictional race: 2nd of 4 in 25:56, finish gaps of 0:06, 0:12 and 0:19 after the first finish, and Rematch and Share buttons."
                 />
               </figure>
             </li>
@@ -213,6 +213,10 @@
             <p class="demo-explanation" data-explanation>
               Your pace sets your start. Same route. First across wins.
             </p>
+            <p class="soon-note">
+              <span class="soon-tag">Coming soon</span>The flame for the leader.
+              Today the live screen marks the Leader and shows estimated gaps.
+            </p>
             <div class="segmented" role="group" aria-label="Race start style">
               <button data-mode="fair" aria-pressed="true">Fair start</button
               ><button data-mode="same" aria-pressed="false">Same start</button>
@@ -222,9 +226,10 @@
           <noscript
             ><p class="chase-fallback">
               In Fair start, slower entry paces start first and faster ones
-              start later. Same start starts everyone together. The flame marks
-              the leader, and moves only when someone takes the lead. First
-              across wins; everyone keeps racing to their own finish. This is a
+              start later. Same start starts everyone together. In this
+              illustration a flame marks the leader and moves only when someone
+              takes the lead; the flame is coming soon to the app. First across
+              wins; everyone keeps racing to their own finish. This is a
               fictional illustration.
             </p></noscript
           >
@@ -265,12 +270,12 @@
               <p class="fine">No pace needed to Just run.</p>
               <img
                 class="plate"
-                src="/assets/screens/way-solo.webp"
+                src="/assets/screens/app-solo.webp"
                 width="720"
-                height="790"
+                height="1080"
                 loading="lazy"
                 decoding="async"
-                alt="Run saved screen for a fictional Just run: 5.40 km in 28:20, saved locally on the device."
+                alt="Home with a course near you, a Set up a race button, Browse courses and Just run."
               />
             </article>
             <article class="column" data-reveal>
@@ -289,12 +294,12 @@
               <p class="fine">Fair start or Same start.</p>
               <img
                 class="plate"
-                src="/assets/screens/way-race.webp"
+                src="/assets/screens/app-invitation.webp"
                 width="720"
-                height="501"
+                height="1080"
                 loading="lazy"
                 decoding="async"
-                alt="Live runner list for a fictional race: River leading, you second at 0:09 to the leader, Alex waiting for GPS."
+                alt="An invitation from Ava to a fictional 5K: the course map, the time and meeting point, and a fair start explained: slower paces start first."
               />
             </article>
             <article class="column" data-reveal>
@@ -313,12 +318,12 @@
               <p class="fine">One friend is a starting field.</p>
               <img
                 class="plate"
-                src="/assets/screens/way-host.webp"
+                src="/assets/screens/app-hosting.webp"
                 width="720"
-                height="496"
+                height="1080"
                 loading="lazy"
                 decoding="async"
-                alt="Race rules summary: Fair start, all paces welcome, rules fixed for this race."
+                alt="Race created, hosting and racing: the course, the time, a Share invitation button and your runners."
               />
             </article>
           </div>
@@ -351,112 +356,116 @@
             <li class="sequence-step" data-reveal>
               <div>
                 <p class="label num">Step 01</p>
-                <h3>Get your start</h3>
+                <h3>Join with your pace</h3>
                 <p>
-                  Fair starts use your recent 5K pace to set your own start
-                  time. In Same start, everyone starts together.
+                  Your start time comes from a recent 5K time. Slower paces
+                  start first, so everyone races for the same finish. In Same
+                  start, everyone starts together.
                 </p>
               </div>
               <figure>
                 <img
                   class="plate"
-                  src="/assets/screens/step-start.webp"
-                  width="720"
-                  height="502"
+                  src="/assets/first-race/step-1-join.webp"
+                  width="700"
+                  height="400"
                   loading="lazy"
                   decoding="async"
-                  alt="Race card showing a fictional 5 km race, your start time and a Get ready button."
+                  alt="Three fictional runners on one course: the slowest starts first at 8:01, you at 8:03, the fastest at 8:05, all racing for the same finish."
                 />
               </figure>
             </li>
             <li class="sequence-step" data-reveal>
               <div>
                 <p class="label num">Step 02</p>
-                <h3>Countdown</h3>
+                <h3>Get ready at home</h3>
                 <p>
-                  At the route start, check location and recording readiness.
-                  The countdown runs to your start, not the first runner's.
+                  Turn on race reminders and allow screen-lock recording before
+                  race day. Recording only begins when your race starts.
                 </p>
               </div>
               <figure>
                 <img
                   class="plate"
-                  src="/assets/screens/step-countdown.webp"
-                  width="720"
-                  height="712"
+                  src="/assets/first-race/step-2-get-ready.webp"
+                  width="700"
+                  height="400"
                   loading="lazy"
                   decoding="async"
-                  alt="Countdown ring showing 0:55 until your start, with location and screen-lock recording allowed."
+                  alt="Two settings ready before race day: race reminders 15 minutes before your start, and screen-lock recording with the phone in your pocket."
                 />
               </figure>
             </li>
             <li class="sequence-step" data-reveal>
               <div>
                 <p class="label num">Step 03</p>
-                <h3>Start line</h3>
+                <h3>At the start, tap I&rsquo;m ready</h3>
                 <p>
-                  Follow your personal start time. When your start opens, start
-                  recording at the line and run.
+                  Be at the meeting point a few minutes early. Tap I&rsquo;m
+                  ready, and your clock starts at your start time. Then put your
+                  phone away.
                 </p>
               </div>
               <figure>
                 <img
                   class="plate"
-                  src="/assets/screens/step-line.webp"
-                  width="720"
-                  height="900"
+                  src="/assets/first-race/step-3-start.webp"
+                  width="700"
+                  height="400"
                   loading="lazy"
                   decoding="async"
-                  alt="Start line screen: 0:20 until your start at 6:00 PM, other runners' start times, and Waiting for your start."
+                  alt="Start line for a fictional race: your start at 8:03 AM and an I&rsquo;m ready button. Tap now and your clock starts at 8:03 AM."
                 />
               </figure>
             </li>
             <li class="sequence-step" data-reveal>
               <div>
                 <p class="label num">Step 04</p>
-                <h3>The chase</h3>
+                <h3>Run and chase</h3>
                 <p>
-                  Race the shared course. Course positions and gaps are
-                  estimates, with stale or missing data called out.
+                  Everyone runs the same course. Catch the runners who started
+                  ahead of you, and hold off the ones behind. Positions and gaps
+                  are estimates.
                 </p>
               </div>
               <figure>
                 <img
                   class="plate"
-                  src="/assets/screens/step-chase.webp"
-                  width="720"
-                  height="612"
+                  src="/assets/first-race/step-4-run.webp"
+                  width="700"
+                  height="400"
                   loading="lazy"
                   decoding="async"
-                  alt="Field progress for four fictional runners: on course, last known position and no position yet."
+                  alt="Four fictional runners spread along the same course, with you in second, chasing toward the same finish."
                 />
               </figure>
             </li>
             <li class="sequence-step" data-reveal>
               <div>
                 <p class="label num">Step 05</p>
-                <h3>Review and result</h3>
+                <h3>Your result</h3>
                 <p>
-                  Recorded is not always final. Catchfire shows review status
-                  before a result is finalized. Then share it or propose a
-                  rematch.
+                  Catchfire saves your run when you reach the finish. Your time
+                  shows at once, and a place is given when the review is
+                  complete. Then share it, or set up a rematch.
                 </p>
               </div>
               <figure>
                 <img
                   class="plate"
-                  src="/assets/screens/step-result.webp"
-                  width="720"
-                  height="1021"
+                  src="/assets/first-race/step-5-result.webp"
+                  width="700"
+                  height="400"
                   loading="lazy"
                   decoding="async"
-                  alt="Finish recorded and under review: race time 25:42, place confirmed when results are final."
+                  alt="A fictional result moving from Under review, 25:56 with a place to come, to Final, 2nd of 4 in 25:56."
                 />
               </figure>
             </li>
           </ol>
           <p class="label caption sequence-caption">
-            Illustrative screens · Fictional runners
+            The same five steps as the app&rsquo;s race guide · Fictional
+            runners
           </p>
         </div>
       </section>
@@ -471,13 +480,13 @@
             <p class="label eyebrow">Fair start, explained</p>
             <h2 id="fair-title">Your pace sets your start.</h2>
             <p class="lead section-body">
-              A fair start is a pace-adjusted personal start. It needs a recent
-              5K pace.
+              A fair start is a pace-adjusted personal start. Slower paces start
+              first, so everyone races for the same finish.
             </p>
             <p>
-              Same start needs no pace when it is unrestricted. Neither is a
-              prediction, and neither promises equal finishes. First across the
-              line wins.
+              It needs a recent 5K time, which you add when you join. Same start
+              needs no pace when it is unrestricted. Neither is a prediction,
+              and neither promises equal finishes. First across the line wins.
             </p>
           </div>
           <figure class="fair-diagram" data-reveal>
@@ -492,12 +501,12 @@
               </desc>
               <text x="0" y="16">
                 <tspan class="d-name">Ava</tspan>
-                <tspan class="d-meta" dx="10">6:00 /km · head start 5:00</tspan>
+                <tspan class="d-meta" dx="10">6:00 /km · starts first</tspan>
               </text>
               <rect class="d-lead" x="0" y="28" width="100%" height="24" />
               <text x="0" y="100">
                 <tspan class="d-name">Ben</tspan>
-                <tspan class="d-meta" dx="10">5:30 /km · head start 2:30</tspan>
+                <tspan class="d-meta" dx="10">5:30 /km · starts at 2:30</tspan>
               </text>
               <line class="d-wait" x1="0" x2="33.33%" y1="124" y2="124" />
               <rect
@@ -509,7 +518,9 @@
               />
               <text x="0" y="184">
                 <tspan class="d-name">Cleo</tspan>
-                <tspan class="d-meta" dx="10">5:00 /km · starts last</tspan>
+                <tspan class="d-meta" dx="10">
+                  5:00 /km · starts last, at 5:00
+                </tspan>
               </text>
               <line class="d-wait" x1="0" x2="66.67%" y1="208" y2="208" />
               <rect
@@ -617,8 +628,8 @@
               <summary>Do I need a pace?</summary>
               <p>
                 No pace is needed for Just run or an unrestricted Same start
-                race. Fair start and pace-limited races require a recent 5K
-                pace.
+                race. Fair start and pace-limited races ask for a recent 5K time
+                when you join.
               </p>
             </details>
             <details>
@@ -627,6 +638,27 @@
                 A pace-adjusted personal start, set from your recent 5K pace. It
                 is not a prediction and does not promise equal finishes. First
                 across the line wins.
+              </p>
+            </details>
+            <details>
+              <summary>Can my phone stay in my pocket?</summary>
+              <p>
+                Yes. Allow screen-lock recording before race day, then tap
+                I&rsquo;m ready at the start and put your phone away. Recording
+                only begins when your race starts.
+              </p>
+            </details>
+            <details>
+              <summary>When do I get my place?</summary>
+              <p>
+                Your time shows as soon as you finish. A place is given when the
+                review of the race is complete.
+              </p>
+            </details>
+            <details>
+              <summary>Miles or kilometres?</summary>
+              <p>
+                Either. Choose miles or kilometres in the app&rsquo;s Settings.
               </p>
             </details>
             <details>
