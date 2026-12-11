@@ -43,14 +43,18 @@ Use a real approved QA invitation separately for native app/auth handoff.
 
 The screen plates in assets/screens/ use synthetic races and fictional
 runners. They illustrate the December 2026 redesign, not a particular store
-build. The course artwork is the illustrated West Drive map from the Phase 2
-First Visit dark canvas (390 pt, 3x, crop x=20 y=139 w=350 h=220). It is
-not a map tile or an event listing.
+build. The course artwork follows the West Drive diagram from the Phase 2
+First Visit dark canvas. Its map, route, pins and Space Grotesk labels are
+rendered at each density, not enlarged from the canvas. It is not a map
+tile or an event listing.
 
 Capture each screen in dark mode at 390 CSS px wide, separately at 2x and 3x.
 Encode each PNG directly to lossless WebP: 780 px at the original path and
 1170 px with the -1170 suffix. Keep both crops identical in CSS coordinates.
-Use the existing sizes and srcset on Home and Demo. Never enlarge a previous
+Use the existing sizes and srcset on Home and Demo. For every screen and
+guide image, set ?v= to the first 12 hex digits of the file's SHA-256 in
+both src and every srcset candidate, including on Invite. Run npm test to
+check those URLs before publishing. Never enlarge a previous
 WebP. The short plates omit intervening content to pair the main numbers
 with the corresponding action, as in the previous illustrations.
 
