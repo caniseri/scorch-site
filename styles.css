@@ -841,7 +841,7 @@ details > p + p {
     position: sticky;
     top: calc(var(--header) + max(24px, (100vh - var(--header) - 560px) / 2));
     margin-top: clamp(48px, 5vw, 64px);
-    width: min(100%, 358px);
+    width: min(100%, 350px);
     justify-self: center;
   }
   .sequence-stage .stage-frame {
