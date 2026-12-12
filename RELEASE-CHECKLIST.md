@@ -64,13 +64,17 @@ with the corresponding action, as in the previous illustrations.
 | Your start / Race details | Website illustrations based on RaceDetails, shared map and reference start | 542 / 755 |
 | Start line / Recording | App preview fa678eb, packages.html?scene=start&sample=normal and scene=live&sample=peers | 542 |
 | Result / Full results | App preview fa678eb, scene=after, sample=final and table | 542 / 586 |
-| Solo | App preview bfba901, scene=home&sample=first | 612 |
-| Invitation / Hosting | App preview bfba901, scene=setup-package, samples D and C | 612 |
+| Solo | Website illustration based on FreeRunSheet and RecordingNumbers, active Just run | 612 |
+| Invitation | App preview bfba901, scene=setup-package, sample D | 612 |
+| Hosting | Website illustration based on HostedRacesPanel: confirmation, invitation and runner list | 612 |
 
 For the synthetic scenes, set New York time to 8:01:18 AM on 10 Dec 2026.
 Website-only fixture inputs: shared illustrated course instead of a native
-map, fictional non-testing course for Solo, Ava as inviter, Central Park 5K,
-eight places for the host view, and Ava named in the full results summary.
+map, Ava as inviter, Central Park 5K, and Ava named in the full results summary.
+Of the three ways to run, only Invitation uses the map. Render Solo with
+2.50 miles in 21:00 and current pace 8:16/mi (average 8:24/mi). Hosting
+shows You, Ava, Ben and Cleo in four of eight places. Do not composite a
+map over the confirmation or the roster.
 Keep the live pace in the alt text aligned with the preview (8:22/mi).
 Replace the Find and Race details illustrations when their matching app
 scenarios are ready. Keep the fictional-runner captions visible.
