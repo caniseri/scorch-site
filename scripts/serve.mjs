@@ -13,6 +13,8 @@ const mime = {
   ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".json": "application/json",
+  ".geojson": "application/geo+json",
+  ".jpg": "image/jpeg",
 };
 const port = Number(process.env.PORT || 4185);
 http

@@ -1,0 +1,548 @@
+.duel {
+  --warm: #ff783b;
+  padding-block: 74px;
+  font-variant-numeric: tabular-nums;
+}
+.duel-head,
+.duel-footer,
+.field-head,
+.effort label,
+.effort div,
+.race-controls,
+.splits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.duel-head {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.campaign .duel-head h2 {
+  font-size: 48px;
+}
+.choice {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px;
+  background: #242424;
+  border-radius: 32px;
+  gap: 2px;
+}
+.choice button {
+  background: none;
+  border: none;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 24px;
+  color: #c6c6c6;
+  font-weight: 700;
+  font-size: 15px;
+}
+.choice button[aria-pressed="true"] {
+  background: var(--bone);
+  color: var(--ink);
+}
+.choice button:hover:not([aria-pressed="true"]) {
+  color: white;
+}
+.match {
+  display: grid;
+  grid-template-columns: minmax(325px, 0.85fr) minmax(0, 1.55fr);
+  gap: 6%;
+  align-items: center;
+  padding: 38px 0 30px;
+  margin-top: 28px;
+  border-block: 1px solid var(--edge);
+}
+.seed-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.seed-fields label,
+.effort label {
+  font-weight: 500;
+  font-size: 16px;
+}
+.entry {
+  display: block;
+  position: relative;
+  margin-block: 10px 5px;
+}
+.entry input {
+  font-size: 34px;
+  font-weight: bold;
+  color: white;
+  width: 100%;
+  padding: 9px 30px 9px 13px;
+  border-radius: 8px;
+  background: #1a1a1a;
+  border: 1px solid #737373;
+  line-height: 1.3;
+}
+.entry input:focus-visible {
+  outline-offset: 2px;
+}
+.entry input[aria-invalid="true"] {
+  border-color: var(--warm);
+}
+.entry .icon {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  right: 14px;
+  color: #bdbdbd;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.seed-fields [data-start-time] {
+  display: block;
+  color: #dedede;
+  font-size: 15px;
+  min-height: 24px;
+}
+#time-hint {
+  font-size: 14px;
+  margin-top: 9px;
+}
+.seeds:has([aria-invalid="true"]) #time-hint {
+  color: var(--warm);
+}
+.effort {
+  margin-top: 28px;
+}
+.effort label b,
+.duel-lane:first-of-type .lane-key b,
+.duel [data-call],
+.duel-footer .icon {
+  color: var(--warm);
+}
+.effort div {
+  font-size: 13px;
+  color: #bdbdbd;
+  line-height: 1.2;
+}
+.duel input[type="range"] {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--ember);
+  cursor: pointer;
+  margin: 0;
+  display: block;
+  min-width: 0;
+}
+.field-head {
+  line-height: 1.2;
+  min-height: 32px;
+}
+.field-head strong {
+  font-size: 23px;
+}
+.field-head span {
+  font-size: 22px;
+  font-weight: 700;
+}
+.stadium {
+  isolation: isolate;
+  position: relative;
+  --keys: 88px;
+  --inset: 30px;
+  margin: 12px 0 15px;
+}
+.invalid .stadium {
+  visibility: hidden;
+}
+.sky {
+  position: absolute;
+  inset: 0 var(--inset) 28px var(--keys);
+  background: url("/assets/skyline.svg") bottom repeat-x;
+  background-size: auto 74%;
+  z-index: -1;
+  opacity: 0.6;
+}
+.duel-lane {
+  display: grid;
+  grid-template-columns: var(--keys) 1fr;
+  align-items: end;
+  padding-right: var(--inset);
+}
+.lane-key {
+  display: grid;
+  line-height: 1.4;
+}
+.lane-key b {
+  font-size: 17px;
+}
+.lane-key span {
+  font-size: 14px;
+  color: #bdbdbd;
+}
+.straight {
+  height: 78px;
+  position: relative;
+  --line: var(--warm);
+  background:
+    linear-gradient(90deg, var(--line) var(--distance), #595959 var(--distance))
+      left bottom/100% 2px no-repeat,
+    linear-gradient(90deg, #494949 1px, transparent 1px) left bottom/20% 9px
+      repeat-x;
+}
+.straight:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -4px;
+  width: 8px;
+  top: 0;
+  background: repeating-conic-gradient(#eee 0 25%, #212121 0 50%) 0 0/8px 8px;
+  z-index: -1;
+}
+.self:after {
+  top: 10px;
+}
+.opponent {
+  --look: 100%;
+  --line: var(--violet);
+}
+.duel-lane:has(.self) b {
+  color: var(--warm);
+}
+.duel-lane:has(.opponent) b {
+  color: var(--violet);
+}
+.duel .sprite {
+  position: absolute;
+  left: var(--distance);
+  bottom: 1px;
+  transform: translateX(-50%);
+  margin: 0;
+  animation-play-state: paused;
+  width: 58px;
+}
+.duel.playing .in-stride .sprite {
+  animation-play-state: running;
+}
+.splits {
+  margin: 6px var(--inset) 0 var(--keys);
+  height: 22px;
+  color: #bdbdbd;
+  font-size: 13px;
+}
+.splits span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+.duel .race-controls .button {
+  min-height: 46px;
+  width: 152px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  gap: 10px;
+  padding: 0 16px;
+}
+.race-controls .text-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 15px;
+  gap: 6px;
+}
+.duel .race-controls .button .icon {
+  fill: currentColor;
+  height: 14px;
+  width: 14px;
+}
+.duel .race-controls .button use[href$="ccw"] {
+  fill: none;
+}
+.duel-footer {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.duel-footer p {
+  font-size: 14px;
+}
+.duel-footer .link {
+  color: white;
+}
+@media (max-width: 1080px) {
+  .match {
+    gap: 4%;
+  }
+  .campaign .duel-head h2 {
+    font-size: 40px;
+  }
+  .entry input {
+    font-size: 29px;
+  }
+  .field-head strong {
+    font-size: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .match {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .seeds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 26px;
+    align-items: center;
+  }
+  .effort {
+    margin-top: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .seed-fields {
+    gap: 10px;
+  }
+  .campaign .duel-head h2 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 740px) {
+  .duel {
+    padding-block: 46px;
+  }
+  .duel-head {
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  .campaign .duel-head h2 {
+    font-size: 34px;
+    max-width: 16ch;
+  }
+  .duel [data-rule] {
+    font-size: 15px;
+  }
+  .match {
+    margin-top: 18px;
+    padding: 20px 0 16px;
+    gap: 24px;
+  }
+  .seeds {
+    display: block;
+  }
+  .entry input {
+    font-size: 28px;
+  }
+  .entry {
+    margin-block: 5px;
+  }
+  #time-hint {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .effort {
+    margin-top: 18px;
+  }
+  .field {
+    border-top: 1px solid var(--edge);
+    padding-top: 14px;
+  }
+  .stadium {
+    --keys: 78px;
+    --inset: 22px;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  .duel .sprite {
+    width: 44px;
+  }
+  .straight {
+    height: 60px;
+  }
+  .field-head strong,
+  .field-head span {
+    font-size: 18px;
+  }
+  .lane-key b {
+    font-size: 15px;
+  }
+  .lane-key span,
+  .splits {
+    font-size: 12px;
+  }
+  .race-controls {
+    gap: 12px;
+  }
+  .duel .race-controls .button {
+    width: 122px;
+    font-size: 14px;
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .duel-footer {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .choice button {
+    padding: 0 15px;
+    font-size: 14px;
+  }
+  .entry input {
+    font-size: 24px;
+    padding-left: 9px;
+  }
+  .effort div {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .race-controls .text-link .icon {
+    display: none;
+  }
+  .field-head strong,
+  .field-head span {
+    font-size: 16px;
+  }
+}
+
+.group-replay {
+  margin-top: 14px;
+  border-block: 1px solid var(--edge);
+}
+.group-replay summary {
+  font-size: 16px;
+  min-height: 58px;
+  padding-block: 12px;
+}
+.group-replay .other-content {
+  padding: 24px 0;
+}
+.group-replay .demo-toolbar {
+  text-align: center;
+}
+.group-replay .demo-toolbar p {
+  margin-inline: auto;
+}
+.group-replay .segmented {
+  margin-inline: auto;
+}
+.group-replay .chase-scene {
+  margin-inline: auto;
+}
+@media (max-width: 740px) {
+  .duel {
+    padding-top: 26px;
+    scroll-margin-top: -12px;
+  }
+  .duel .duel-head {
+    margin: 10px 0;
+    gap: 12px;
+  }
+  .duel .duel-head h2 {
+    font-size: 30px;
+  }
+  .duel .choice button {
+    font-size: 14px;
+    min-height: 41px;
+  }
+  .duel .match {
+    margin-top: 12px;
+    padding-top: 12px;
+    gap: 14px;
+  }
+  .duel .effort {
+    margin-top: 12px;
+  }
+  .duel .field {
+    padding-top: 10px;
+  }
+  .duel-footer .text-link {
+    order: -1;
+  }
+  .duel-footer p {
+    font-size: 13px;
+  }
+}
+
+.duel .race-controls button.button {
+  gap: 8px;
+  padding: 0 10px;
+  min-height: 46px;
+}
+.duel .race-controls .text-link {
+  white-space: nowrap;
+}
+.duel .race-controls input {
+  flex: 1;
+}
+@media (max-width: 740px) {
+  .duel .duel-head h2 {
+    font-size: 28px;
+    max-width: none;
+    text-wrap: balance;
+  }
+  .duel [data-rule] {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .duel .entry input {
+    line-height: 1.2;
+    padding-block: 6px;
+  }
+  .duel .seed-fields label,
+  .duel .effort label {
+    font-size: 15px;
+  }
+  .duel .effort div {
+    line-height: 1;
+  }
+  .duel .race-controls button.button {
+    font-size: 14px;
+  }
+  .duel .stadium {
+    margin-bottom: 6px;
+  }
+}
+
+.duel .race-controls .button .icon {
+  flex-shrink: 0;
+}
+.duel .straight:after {
+  pointer-events: none;
+}
+.duel .race-controls [data-run]:hover .icon {
+  transform: none;
+}
+@media (max-width: 520px) {
+  .duel .straight .sprite {
+    width: 40px;
+  }
+  .duel .stadium {
+    --keys: 83px;
+  }
+}
+
+.field-head .clock {
+  text-align: right;
+  line-height: 1.1;
+  display: grid;
+  gap: 3px;
+}
+.field-head .clock small {
+  font-weight: 400;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #bdbdbd;
+}
+@media (max-width: 740px) {
+  .field-head .clock small {
+    font-size: 11px;
+  }
+  .field-head {
+    gap: 10px;
+  }
+  .duel .duel-head h2 {
+    font-size: 27px;
+  }
+}

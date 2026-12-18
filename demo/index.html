@@ -18,7 +18,17 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://catchfire.run/demo/" />
-    <meta property="og:image" content="https://catchfire.run/assets/icon.png" />
+    <meta
+      property="og:image"
+      content="https://catchfire.run/assets/share-race.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Catchfire. When did you last win a race? Run solo. Race together."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/icon.png" />
     <link rel="apple-touch-icon" href="/assets/icon.png" />
     <link
@@ -53,7 +63,7 @@
     <script src="/site.mjs?v=20261211" type="module"></script>
     <link rel="stylesheet" href="/race-demo.css?v=pacer1" />
     <script src="/race-demo.mjs?v=pacer1" type="module"></script>
-    <link rel="stylesheet" href="/pacer.css?v=1" />
+    <link rel="stylesheet" href="/pacer.css?v=2" />
   </head>
   <body class="campaign has-index">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -414,27 +424,11 @@
         <div class="wrap" data-reveal>
           <p class="label eyebrow">Join the beta</p>
           <h2 id="beta-title">Come run with us.</h2>
-          <p class="lead">
-            Catchfire is in free beta on iPhone and Android. Request access for
-            your device; we will send the testing instructions.
-          </p>
-          <div class="actions">
-            <a
-              class="button primary"
-              href="mailto:support@catchfire.run?subject=Catchfire%20iPhone%20beta%20access"
-              >Request iPhone access
-              <svg class="icon" aria-hidden="true">
-                <use
-                  href="/assets/icons.svg?v=pacer1#arrow-up-right"
-                /></svg></a
-            ><a
-              class="button secondary"
-              href="mailto:support@catchfire.run?subject=Catchfire%20Android%20beta%20access"
-              >Request Android access
-              <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
-            ></a>
-          </div>
+          <a class="button primary" href="/#beta"
+            >Request beta access
+            <svg class="icon" aria-hidden="true">
+              <use href="/assets/icons.svg?v=first5#arrow-right" /></svg
+          ></a>
           <p class="fine">
             iPhone testing uses TestFlight. Android testing uses Google Play
             internal testing. Access is by invitation, not a public store

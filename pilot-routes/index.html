@@ -21,7 +21,17 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://catchfire.run/pilot-routes/" />
-    <meta property="og:image" content="https://catchfire.run/assets/icon.png" />
+    <meta
+      property="og:image"
+      content="https://catchfire.run/assets/share-courses.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Catchfire routes. 14 mapped 5Ks in 11 cities."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/icon.png" />
     <link rel="apple-touch-icon" href="/assets/icon.png" />
     <link
@@ -54,8 +64,10 @@
     />
     <link rel="stylesheet" href="/styles.css?v=20261211" />
     <script src="/site.mjs?v=20261211" type="module"></script>
-    <link rel="stylesheet" href="/pacer.css?v=1" />
-    <script type="module" src="/pilot-routes/courses.mjs?v=1"></script>
+    <link rel="stylesheet" href="/pacer.css?v=2" />
+    <link rel="stylesheet" href="/beta.css" />
+    <link rel="stylesheet" href="/pilot-routes/atlas.css" />
+    <script type="module" src="/pilot-routes/courses.mjs?v=2"></script>
   </head>
   <body class="campaign courses">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -127,349 +139,574 @@
         <div class="wrap">
           <div class="catalog-head">
             <h2 id="ideas-title">Course library</h2>
-            <label hidden
-              >City
-              <select name="city">
-                <option value="">All cities</option>
-                <option>Berlin</option>
-                <option>Boston</option>
-                <option>Chicago</option>
-                <option>Istanbul</option>
-                <option>London</option>
-                <option>Miami</option>
-                <option>New York City</option>
-                <option>Paris</option>
-                <option>San Francisco</option>
-                <option>Sydney</option>
-                <option>Tokyo</option>
-              </select>
-            </label>
+            <div class="catalog-actions">
+              <label hidden
+                >City
+                <select name="city">
+                  <option value="">All cities</option>
+                  <option>Berlin</option>
+                  <option>Boston</option>
+                  <option>Chicago</option>
+                  <option>Istanbul</option>
+                  <option>London</option>
+                  <option>Miami</option>
+                  <option>New York City</option>
+                  <option>Paris</option>
+                  <option>San Francisco</option>
+                  <option>Sydney</option>
+                  <option>Tokyo</option>
+                </select> </label
+              ><button
+                type="button"
+                data-near
+                hidden
+                class="button secondary"
+                title="Check nearby courses on this device only"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="/assets/icons.svg?v=first5#locate-fixed" />
+                </svg>
+                Near me
+              </button>
+            </div>
           </div>
           <p>
             These are mapped suggestions, not race listings or surveyed
             distances. Before hosting, check the path is clear of traffic and
             get any required permissions.
           </p>
+          <p id="city-message" role="status"></p>
+          <div
+            class="atlas"
+            role="group"
+            aria-label="Choose a course city on the map"
+            hidden
+          >
+            <svg aria-hidden="true"></svg>
+          </div>
           <p class="fine" aria-live="polite" data-count>14 courses</p>
-          <details data-city="New York City">
+          <details id="central-park-reservoir" data-city="New York City">
             <summary>
               <span>New York City</span><b>Central Park Reservoir 5K</b
               ><small>Loop</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>South end of the Reservoir track</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>South end of the Reservoir track</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Run counterclockwise on the gravel track. Finish just
+                      before completing lap two. Keep single file.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>South shore, about 80 m before the start on lap two</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Run counterclockwise on the gravel track. Finish just before
-                  completing lap two. Keep single file.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>South shore, about 80 m before the start on lap two</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="New York City">
+          <details id="prospect-park-drive" data-city="New York City">
             <summary>
               <span>New York City</span><b>Prospect Park Drive 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>West Drive near Long Meadow</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>West Drive near Long Meadow</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Follow the running lane south past the lake, then north on
+                      East Drive. Watch for park vehicles.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>East Drive near the northeast end of Long Meadow</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Follow the running lane south past the lake, then north on
-                  East Drive. Watch for park vehicles.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>East Drive near the northeast end of Long Meadow</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="New York City">
+          <details id="riverside-park" data-city="New York City">
             <summary>
               <span>New York City</span><b>Riverside Park 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Waterfront path at Pier i, W 70th St</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Waterfront path at Pier i, W 70th St</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Run north along the river past the Boat Basin and through
+                      Cherry Walk. Use the pedestrian side at splits. Check
+                      access at W 79th St.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>
+                      West Harlem Piers waterfront, just north of W 125th St
+                    </dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Run north along the river past the Boat Basin and through
-                  Cherry Walk. Use the pedestrian side at splits. Check access
-                  at W 79th St.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>West Harlem Piers waterfront, just north of W 125th St</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="New York City">
+          <details id="central-park-harlem-hill" data-city="New York City">
             <summary>
               <span>New York City</span><b>Central Park Harlem Hill 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Engineers' Gate at E 90th St</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Engineers' Gate at E 90th St</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Follow East Drive north around Harlem Hill, then West
+                      Drive south. Stay in the running lane and watch for park
+                      vehicles.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>West Drive just north of the 79th Street Transverse</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Follow East Drive north around Harlem Hill, then West Drive
-                  south. Stay in the running lane and watch for park vehicles.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>West Drive just north of the 79th Street Transverse</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Miami">
+          <details id="miami-beachwalk" data-city="Miami">
             <summary>
               <span>Miami</span><b>Miami Beachwalk 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Beachwalk just north of 69th Street</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Beachwalk just north of 69th Street</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Head south on the shared Beachwalk to 37th Street. Keep
+                      beach access points clear.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>Beachwalk at 37th Street</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Head south on the shared Beachwalk to 37th Street. Keep beach
-                  access points clear.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Beachwalk at 37th Street</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="San Francisco">
+          <details id="sunset-dunes" data-city="San Francisco">
             <summary>
               <span>San Francisco</span><b>Sunset Dunes 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Ocean-side promenade near Ulloa Street</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Ocean-side promenade near Ulloa Street</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Run north on the ocean side. Cross to the inland promenade
+                      at Irving and head south to Taraval.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>Inland promenade at Taraval Street</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Run north on the ocean side. Cross to the inland promenade at
-                  Irving and head south to Taraval.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Inland promenade at Taraval Street</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="London">
+          <details id="victoria-park-east" data-city="London">
             <summary>
               <span>London</span><b>Victoria Park East 5K</b><small>Loop</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Northeast bend of Northern Drive</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Northeast bend of Northern Drive</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Follow the east park loop clockwise. Stay east of Grove
+                      Road. Finish just short of two laps.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>
+                      Northern Drive, about 145 m before the start on lap two
+                    </dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Follow the east park loop clockwise. Stay east of Grove Road.
-                  Finish just short of two laps.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Northern Drive, about 145 m before the start on lap two</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Paris">
+          <details id="parc-monceau" data-city="Paris">
             <summary>
               <span>Paris</span><b>Parc Monceau 5K</b><small>Loop</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Inside the park near the rotunda</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Inside the park near the rotunda</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Follow the inner perimeter counterclockwise for five laps.
+                      Check gate hours.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>Near the rotunda after five laps</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Follow the inner perimeter counterclockwise for five laps.
-                  Check gate hours.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Near the rotunda after five laps</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Istanbul">
+          <details id="caddebostan-waterfront" data-city="Istanbul">
             <summary>
               <span>Istanbul</span><b>Caddebostan waterfront 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Waterfront path at Dalyan</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Waterfront path at Dalyan</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Keep the sea on your right. Follow the shared coastal path
+                      through Caddebostan toward Bostanci.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>Waterfront west of Bostanci pier</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Keep the sea on your right. Follow the shared coastal path
-                  through Caddebostan toward Bostanci.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Waterfront west of Bostanci pier</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Berlin">
+          <details id="tempelhofer-feld" data-city="Berlin">
             <summary>
               <span>Berlin</span><b>Tempelhofer Feld 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>West perimeter path north of the runway</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>West perimeter path north of the runway</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Follow the outer path south, then east and around the
+                      field. Check opening hours and event approval.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>Northwest curve of the outer path</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Follow the outer path south, then east and around the field.
-                  Check opening hours and event approval.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Northwest curve of the outer path</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Chicago">
+          <details id="lakefront-trail" data-city="Chicago">
             <summary>
               <span>Chicago</span><b>Lakefront Trail 5K</b
               ><small>Point to point</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Pedestrian trail south of 31st Street Beach</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Pedestrian trail south of 31st Street Beach</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Head south to 53rd Street on the pedestrian trail, not the
+                      bike trail. Watch for park vehicles.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>Lakefront Trail near 53rd Street</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Head south to 53rd Street on the pedestrian trail, not the
-                  bike trail. Watch for park vehicles.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Lakefront Trail near 53rd Street</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Sydney">
+          <details id="sydney-park" data-city="Sydney">
             <summary>
               <span>Sydney</span><b>Sydney Park 5K</b><small>Loop</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Northwest park path near the brick kilns</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Northwest park path near the brick kilns</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Head east, then clockwise on the park paths. Run two laps
+                      and about 670 m more.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>Northeast path on lap three</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Head east, then clockwise on the park paths. Run two laps and
-                  about 670 m more.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>Northeast path on lap three</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Tokyo">
+          <details id="komazawa-olympic-park" data-city="Tokyo">
             <summary>
               <span>Tokyo</span><b>Komazawa Olympic Park 5K</b
               ><small>Loop</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>Northeast bend of the jogging track</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>Northeast bend of the jogging track</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Run counterclockwise on the jogging track for two laps
+                      plus about 750 m. Use the footbridges and watch for
+                      service access.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>West side of the track on lap three</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Run counterclockwise on the jogging track for two laps plus
-                  about 750 m. Use the footbridges and watch for service access.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>West side of the track on lap three</dd>
-              </div>
-            </dl>
+            </div>
           </details>
-          <details data-city="Boston">
+          <details id="jamaica-pond" data-city="Boston">
             <summary>
               <span>Boston</span><b>Jamaica Pond 5K</b><small>Loop</small>
             </summary>
-            <dl>
+            <div class="route-inset">
+              <figure hidden><figcaption></figcaption></figure>
               <div>
-                <dt>Meet</dt>
-                <dd>East shore near the boathouse</dd>
+                <dl>
+                  <div>
+                    <dt>Meet</dt>
+                    <dd>East shore near the boathouse</dd>
+                  </div>
+                  <div>
+                    <dt>Route</dt>
+                    <dd>
+                      Run counterclockwise on the pond path. Continue about 300
+                      m past lap two.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finish</dt>
+                    <dd>East shore north of the boathouse on lap three</dd>
+                  </div>
+                </dl>
+                <div class="share-tools">
+                  <button hidden class="button secondary" data-share>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="/assets/icons.svg?v=first5#share-2" />
+                    </svg>
+                    Share course</button
+                  ><span role="status"></span>
+                </div>
               </div>
-              <div>
-                <dt>Route</dt>
-                <dd>
-                  Run counterclockwise on the pond path. Continue about 300 m
-                  past lap two.
-                </dd>
-              </div>
-              <div>
-                <dt>Finish</dt>
-                <dd>East shore north of the boathouse on lap three</dd>
-              </div>
-            </dl>
+            </div>
           </details>
+          <p class="fine credits">
+            Course lines ©
+            <a href="https://www.openstreetmap.org/copyright"
+              >OpenStreetMap contributors</a
+            >
+            via <a href="https://openfreemap.org/">OpenFreeMap</a> /
+            <a href="https://openmaptiles.org/">OpenMapTiles</a>.
+            <a href="/pilot-routes/courses.geojson" download
+              >Download course data</a
+            >
+            (<a href="https://opendatacommons.org/licenses/odbl/1-0/"
+              >ODbL 1.0</a
+            >). Coastlines:
+            <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
+          </p>
         </div>
       </section>
       <section class="section" aria-labelledby="modes-title">
@@ -511,27 +748,11 @@
         <div class="wrap" data-reveal>
           <p class="label eyebrow">Join the beta</p>
           <h2 id="beta-title">Come run with us.</h2>
-          <p class="lead">
-            Catchfire is in free beta on iPhone and Android. Request access for
-            your device; we will send the testing instructions.
-          </p>
-          <div class="actions">
-            <a
-              class="button primary"
-              href="mailto:support@catchfire.run?subject=Catchfire%20iPhone%20beta%20access"
-              >Request iPhone access
-              <svg class="icon" aria-hidden="true">
-                <use
-                  href="/assets/icons.svg?v=pacer1#arrow-up-right"
-                /></svg></a
-            ><a
-              class="button secondary"
-              href="mailto:support@catchfire.run?subject=Catchfire%20Android%20beta%20access"
-              >Request Android access
-              <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
-            ></a>
-          </div>
+          <a class="button primary" href="/#beta"
+            >Request beta access
+            <svg class="icon" aria-hidden="true">
+              <use href="/assets/icons.svg?v=first5#arrow-right" /></svg
+          ></a>
           <p class="fine">
             iPhone testing uses TestFlight. Android testing uses Google Play
             internal testing. Access is by invitation, not a public store

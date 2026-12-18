@@ -150,11 +150,11 @@
   color: #fafafa;
 }
 .start-copy h1 {
-  font-size: 80px;
+  font-size: 69px;
   line-height: 1.01;
   color: white;
 }
-.start-copy h1 span {
+.start-copy h1 .heat {
   color: #ff5e13;
 }
 .start-copy h1 + p {
@@ -693,7 +693,7 @@
 }
 @media (min-width: 1550px) {
   .start-copy h1 {
-    font-size: 96px;
+    font-size: 82px;
   }
   .start-copy h1 + p {
     font-size: 22px;
@@ -702,7 +702,7 @@
 }
 @media (max-width: 1350px) {
   .start-copy h1 {
-    font-size: 74px;
+    font-size: 63px;
   }
   .kit-preview {
     gap: 14px;
@@ -716,7 +716,7 @@
 }
 @media (max-width: 1140px) {
   .start-copy h1 {
-    font-size: 66px;
+    font-size: 57px;
   }
   .start-copy h1 + p {
     font-size: 18px;
@@ -770,7 +770,7 @@
     );
   }
   .start-copy h1 {
-    font-size: 58px;
+    font-size: 50px;
   }
   .start-copy h1 + p {
     max-width: 335px;
@@ -824,7 +824,7 @@
     font-size: 42px;
   }
   .start-copy h1 {
-    font-size: 54px;
+    font-size: 46px;
   }
   .start .actions {
     gap: 12px;
@@ -915,7 +915,7 @@
     background: linear-gradient(transparent 28%, #070707b8 45%, #070707 60%);
   }
   .start-copy h1 {
-    font-size: 56px;
+    font-size: 48px;
   }
   .start-copy .signal {
     margin-bottom: 15px;
@@ -1006,7 +1006,7 @@
 }
 @media (max-width: 520px) {
   .start-copy h1 {
-    font-size: 46px;
+    font-size: 39px;
   }
   .start .race-photo {
     height: 55%;
@@ -1054,7 +1054,7 @@
 }
 @media (max-width: 388px) {
   .start-copy h1 {
-    font-size: 39px;
+    font-size: 33px;
   }
   .start .actions {
     gap: 12px;
@@ -1105,7 +1105,7 @@
 }
 @media (max-width: 340px) {
   .start-copy h1 {
-    font-size: 36px;
+    font-size: 31px;
   }
   .start .actions {
     gap: 10px;
@@ -1376,5 +1376,142 @@
 @media (min-width: 1900px) {
   .start .race-photo {
     object-position: 52% 2%;
+  }
+}
+
+.campaign .start-copy .signal {
+  line-height: 1.4;
+}
+.campaign .start-copy h1 {
+  text-wrap: initial;
+}
+.campaign .nav-cta {
+  display: inline-flex;
+  min-height: 44px;
+}
+.campaign .links .links-cta {
+  display: none;
+}
+.entrances .column p:last-child {
+  margin: 14px 0 0;
+  max-width: 34ch;
+}
+.entrances .column .num {
+  margin-bottom: 12px;
+}
+.quick-faq .section-head,
+.entrances .section-head {
+  padding-top: 0;
+}
+.race-home .studio,
+.race-home .ways,
+.race-home .quick-faq {
+  padding-block: 72px;
+}
+@media (max-width: 860px) {
+  .campaign .nav-cta {
+    margin-left: auto;
+    padding: 8px 16px;
+  }
+  .campaign .menu-toggle {
+    margin-left: 0;
+  }
+  .campaign .nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 740px) {
+  .race-home .studio,
+  .race-home .ways,
+  .race-home .quick-faq {
+    padding-block: 42px;
+  }
+  .race-home .entrances .columns {
+    margin-top: 24px;
+  }
+  .entrances .column {
+    padding-block: 22px;
+  }
+  .race-home .entrances .column h3 {
+    font-size: 22px;
+  }
+  .race-home .entrances .column .num {
+    display: none;
+  }
+  .race-home .entrances .column p:last-child {
+    max-width: none;
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .campaign .start-copy h1 {
+    font-size: 51px;
+  }
+  .race-home .start .actions .button {
+    padding-inline: 16px;
+    gap: 9px;
+  }
+}
+@media (max-width: 520px) {
+  .campaign .start-copy h1 {
+    font-size: 39px;
+  }
+  .campaign .nav-cta {
+    gap: 7px;
+    font-size: 13px;
+    padding-inline: 14px;
+  }
+  .campaign .nav {
+    gap: 9px;
+  }
+  .campaign .start .watch {
+    font-size: 15px;
+    gap: 8px;
+  }
+}
+@media (max-width: 388px) {
+  .campaign .start-copy h1 {
+    font-size: 34px;
+  }
+  .campaign .nav-cta .icon,
+  .campaign .start .button .icon {
+    display: none;
+  }
+  .campaign .nav {
+    gap: 6px;
+  }
+  .campaign .nav-cta {
+    padding-inline: 10px;
+  }
+  .campaign .brand {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .campaign .start .watch {
+    font-size: 14px;
+  }
+}
+@media (max-width: 355px) {
+  .campaign .start-copy h1 {
+    font-size: 31px;
+  }
+  .campaign .nav-cta {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .campaign .brand {
+    font-size: 17px;
+  }
+}
+
+.campaign .header.is-scrolled {
+  background: var(--bg);
+}
+.campaign .join.bone .button {
+  margin-top: 24px;
+}
+
+@media (min-width: 741px) and (max-width: 860px) {
+  .start .race-photo {
+    object-position: 60% top;
   }
 }

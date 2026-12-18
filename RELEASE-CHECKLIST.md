@@ -93,9 +93,42 @@ scenarios are ready. Keep the fictional-runner captions visible.
   request; verify successive selections, interruption and stop.
 - Compare the Routes page with the 14 non-test suggestions in cityCourses.
   Check every city link, history changes and the all-cities fallback.
-  No user traces, route coordinate database or test-only routes are included.
+  The public course lines are provided separately as described below. No user traces or test-only routes are included.
 - The five screen plates on Home are a selectable walkthrough with a stacked
   fallback. Confirm the correct picture is visible at every step.
+
+### Personalized 5K and beta intake
+
+- Compare 30:00 vs 24:00 with a 15-second improvement: Fair start gives
+  the first runner a 6:00 head start and a 0:15 win. Same start gives
+  the other runner a 5:45 win. Check ties, swapping seeds, 10:00 and 60:00,
+  malformed values, seek, pause, replay, reduced motion and backgrounding.
+  The start times are illustrative. The other runner holds their recent pace.
+- The beta form is a localhost-only interaction preview. No request is sent;
+  no contact, preference or simulator input is persisted. Use synthetic data.
+  The live path remains the original email fallback. Before enabling actual
+  signup require approved retention/access, published privacy copy, a
+  separately reviewed intake endpoint, spam controls, expiry and error
+  handling tests. No credentials, enrollment, or invitation emails here.
+- Preview friends' links via Share or Copy. Use canonical public routes for
+  beta invites; do not include contact details, race times or current location.
+  Custom social cards are 1200 x 630. Regenerate via scripts/social-cards.mjs
+  with the local site running; check both JPEGs and social metadata.
+
+### Course map
+
+- Natural Earth 1:110m land (https://www.naturalearthdata.com/), with a local
+  equirectangular projection. Fetch ne_110m_land.geojson from Natural Earth
+  before running scripts/course-assets.mjs with the app checkout and coastline
+  file. The script reads only the 14 built-in lines from app revision 1f62ac6.
+  The coordinates in pilot-routes/courses.geojson are derived from
+  OpenStreetMap via OpenFreeMap / OpenMapTiles under ODbL 1.0, not app code.
+  Keep the data download and attribution next to the map.
+- Check every course link and outline with JS, and text directions without.
+  Near me is optional and compares a single on-demand location on device
+  against starts within 50 km. Do not store a fix, include it in a URL, or
+  trigger an automatic permission request. Check denied, unavailable,
+  no matches, a late fix after a manual choice, and all four NYC routes.
 
 ### First-race steps
 
@@ -117,7 +150,7 @@ predictions, GPS positions or a guarantee of equal finishes. It explains the
 leader; it does not advertise a shipped native flame-tracking feature. Every
 place the chase appears carries a "Coming soon" tag saying the leader flame
 is a preview only. Pacer uses projected finish gaps. The
-homepage has a compact replay; How It Works adds chapters and finish results.
+homepage has an optional compact group replay below the personalized 5K; How It Works adds chapters and finish results.
 The flame changes only on a lead change and stays with the first finisher.
 Individual run times do not determine fair-start placing.
 

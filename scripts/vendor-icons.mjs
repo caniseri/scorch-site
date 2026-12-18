@@ -30,6 +30,10 @@ const names = [
   "audio-lines",
   "arrow-down",
   "chevron-right",
+  "share-2",
+  "locate-fixed",
+  "copy",
+  "pencil",
 ];
 const escape = (value) =>
   String(value)
