@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Catchfire | Run solo. Race others.</title>
+    <title>Catchfire | Run solo. Race together.</title>
     <meta
       name="description"
-      content="Run solo, chase a goal or your previous effort, and organize free running races with fair or same starts. Request Catchfire beta access for iPhone or Android."
+      content="Race friends with a pace-based head start, choose a mapped 5K, or run solo. Request Catchfire beta access for iPhone or Android."
     />
     <meta name="theme-color" content="#101010" />
     <meta name="referrer" content="no-referrer" />
     <link rel="canonical" href="https://catchfire.run/" />
-    <meta property="og:title" content="Catchfire | Run solo. Race others." />
+    <meta property="og:title" content="Catchfire | Run solo. Race together." />
     <meta
       property="og:description"
-      content="Run solo, chase a goal or your previous effort, and organize free running races with fair or same starts. Request Catchfire beta access for iPhone or Android."
+      content="Race friends with a pace-based head start, choose a mapped 5K, or run solo. Request Catchfire beta access for iPhone or Android."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://catchfire.run/" />
@@ -51,10 +51,12 @@
     />
     <link rel="stylesheet" href="/styles.css?v=eac81879a46a" />
     <script src="/site.mjs?v=20261211" type="module"></script>
-    <link rel="stylesheet" href="/race-demo.css?v=20261211" />
-    <script src="/race-demo.mjs?v=20261211" type="module"></script>
+    <link rel="stylesheet" href="/race-demo.css?v=pacer1" />
+    <script src="/race-demo.mjs?v=pacer1" type="module"></script>
+    <link rel="stylesheet" href="/pacer.css?v=1" />
+    <script src="/pacer.mjs?v=1" type="module"></script>
   </head>
-  <body>
+  <body class="campaign race-home">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="header" data-header>
       <nav class="nav wrap" aria-label="Main">
@@ -67,11 +69,15 @@
           />CATCHFIRE</a
         >
         <div class="links" id="site-links">
-          <a href="/demo/">How it works</a><a href="/pilot-routes/">Routes</a
-          ><a href="/support/">Support</a
+          <a href="/demo/">How it works</a><a href="#race-day">Race day</a
+          ><a href="/pilot-routes/">Routes</a><a href="/support/">Support</a
           ><a class="links-cta" href="/#beta">Join the beta</a>
         </div>
-        <a class="button primary nav-cta" href="/#beta">Join the beta</a>
+        <a class="button primary nav-cta" href="/#beta"
+          >Join the beta
+          <svg class="icon" aria-hidden="true">
+            <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+        ></a>
         <button
           class="icon-button menu-toggle"
           aria-label="Open navigation"
@@ -80,154 +86,113 @@
           title="Open navigation"
         >
           <svg class="icon" aria-hidden="true">
-            <use href="/assets/icons.svg#menu" />
+            <use href="/assets/icons.svg?v=pacer1#menu" />
           </svg>
         </button>
       </nav>
     </header>
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap">
-          <p class="label">Free running beta · iPhone and Android</p>
-          <h1 class="display" id="hero-title">Run solo.<br />Race together.</h1>
-          <div class="hero-foot">
-            <p class="lead">
-              Chase your best, or bring your people. Start together, or let your
-              pace set the chase.
+      <section class="start" aria-labelledby="hero-title">
+        <img
+          class="race-photo"
+          src="/assets/race-morning.webp"
+          fetchpriority="high"
+          width="1942"
+          height="809"
+          alt=""
+        />
+        <div class="wrap start-copy">
+          <p class="signal">
+            <span class="stripes" aria-hidden="true"></span>Free beta for iPhone
+            &amp; Android
+          </p>
+          <h1 id="hero-title">Run solo.<br /><span>Race together.</span></h1>
+          <p>
+            Race friends on real courses. Fair start gives slower runners a head
+            start, so anyone can cross the line first.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#beta"
+              >Join the beta
+              <svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a class="watch" href="#fair-start"
+              ><span
+                ><svg class="icon" aria-hidden="true">
+                  <use href="/assets/icons.svg?v=pacer1#play" /></svg></span
+              >See how it works</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="pacer" class="pacer" aria-labelledby="pacer-title">
+        <div class="wrap pace-grid">
+          <div class="pace-name">
+            <p class="signal">
+              <span class="pulse" aria-hidden="true"></span>Pacer preview
             </p>
-            <div class="actions">
-              <a class="button primary" href="#beta"
-                >Join the beta
-                <svg class="icon" aria-hidden="true">
-                  <use href="/assets/icons.svg#arrow-up-right" /></svg></a
-              ><a class="button secondary" href="/demo/"
-                >See how it works
-                <svg class="icon" aria-hidden="true">
-                  <use href="/assets/icons.svg#arrow-right" /></svg
-              ></a>
+            <h2 id="pacer-title">Central Park 5K</h2>
+            <p>Projected finish · Fictional runners</p>
+          </div>
+          <div class="rail">
+            <div class="horizon" aria-hidden="true"></div>
+            <div class="rail-line" aria-hidden="true"></div>
+            <div class="rail-runner back">
+              <span class="sprite" aria-hidden="true"></span>
+              <span
+                >Ben
+                <span class="gap"><span data-gap>6</span>s behind</span></span
+              >
+            </div>
+            <div class="rail-runner you">
+              <span class="sprite" aria-hidden="true"></span>
+              <b>You</b>
+            </div>
+            <div class="rail-runner front">
+              <span class="sprite" aria-hidden="true"></span>
+              <span
+                >Ava
+                <span class="gap"><span data-gap>6</span>s ahead</span></span
+              >
             </div>
           </div>
-          <ol
-            class="filmstrip"
-            tabindex="0"
-            aria-label="One race day in five screens"
+          <button
+            class="round"
+            data-stride
+            hidden
+            title="Pause Pacer"
+            aria-label="Pause Pacer"
           >
-            <li>
-              <figure>
-                <figcaption class="label">
-                  <span class="num">01</span><b>Find a race</b>
-                </figcaption>
-                <img
-                  class="plate"
-                  src="/assets/screens/app-find.webp?v=a16334a7126c"
-                  srcset="/assets/screens/app-find.webp?v=a16334a7126c 780w, /assets/screens/app-find-1170.webp?v=e6ae33d44877 1170w"
-                  sizes="(max-width: 1023px) min(64vw, 280px), 231px"
-                  width="780"
-                  height="1084"
-                  decoding="async"
-                  alt="Find screen with two fictional races this week, including the Central Park 5K hosted by Ava, each with its day, time, distance and runners joined."
-                />
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <figcaption class="label">
-                  <span class="num">02</span><b>Your start</b>
-                </figcaption>
-                <img
-                  class="plate"
-                  src="/assets/screens/app-your-start.webp?v=af62a404cfeb"
-                  srcset="/assets/screens/app-your-start.webp?v=af62a404cfeb 780w, /assets/screens/app-your-start-1170.webp?v=ac5ca376a5b3 1170w"
-                  sizes="(max-width: 1023px) min(64vw, 280px), 231px"
-                  width="780"
-                  height="1084"
-                  decoding="async"
-                  alt="Race details for a fictional 5K: the course map with the meeting point and finish, hosted by Ava, and your start at 8:03 AM."
-                />
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <figcaption class="label">
-                  <span class="num">03</span><b>Start line</b>
-                </figcaption>
-                <img
-                  class="plate"
-                  src="/assets/screens/app-start-line.webp?v=b8d8c9940eb7"
-                  srcset="/assets/screens/app-start-line.webp?v=b8d8c9940eb7 780w, /assets/screens/app-start-line-1170.webp?v=27f3b41dc837 1170w"
-                  sizes="(max-width: 1023px) min(64vw, 280px), 231px"
-                  width="780"
-                  height="1084"
-                  decoding="async"
-                  alt="Start line: your start at 8:03 AM, in 1:42. Location allowed, GPS acquired, not recording yet. Tap I&rsquo;m ready to start your clock at 8:03 AM."
-                />
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <figcaption class="label">
-                  <span class="num">04</span><b>The chase</b>
-                </figcaption>
-                <img
-                  class="plate"
-                  src="/assets/screens/app-chase.webp?v=28885fc70058"
-                  srcset="/assets/screens/app-chase.webp?v=28885fc70058 780w, /assets/screens/app-chase-1170.webp?v=34d2591eb97c 1170w"
-                  sizes="(max-width: 1023px) min(64vw, 280px), 231px"
-                  width="780"
-                  height="1084"
-                  decoding="async"
-                  alt="Recording screen: race time 6:48, 0.81 of 3.1 miles at 8:22 per mile, and course progress with 2.29 miles to go."
-                />
-              </figure>
-            </li>
-            <li>
-              <figure>
-                <figcaption class="label">
-                  <span class="num">05</span><b>The result</b>
-                </figcaption>
-                <img
-                  class="plate"
-                  src="/assets/screens/app-result.webp?v=52f6fcd4eb5b"
-                  srcset="/assets/screens/app-result.webp?v=52f6fcd4eb5b 780w, /assets/screens/app-result-1170.webp?v=4a3e74428070 1170w"
-                  sizes="(max-width: 1023px) min(64vw, 280px), 231px"
-                  width="780"
-                  height="1084"
-                  decoding="async"
-                  alt="Final result for a fictional race: 2nd of 4 in 25:56, finish gaps of 0:06, 0:12 and 0:19 after the first finish, and Rematch and Share buttons."
-                />
-              </figure>
-            </li>
-          </ol>
-          <div class="ruler" aria-hidden="true">
-            <svg viewBox="0 0 500 8" preserveAspectRatio="none">
-              <path
-                d="M0 0V8M20 0V4M40 0V4M60 0V4M80 0V4M100 0V8M120 0V4M140 0V4M160 0V4M180 0V4M200 0V8M220 0V4M240 0V4M260 0V4M280 0V4M300 0V8M320 0V4M340 0V4M360 0V4M380 0V4M400 0V8M420 0V4M440 0V4M460 0V4M480 0V4M500 0V8"
-              /></svg
-            ><span style="left: 0%">0K</span><span style="left: 20%">1K</span
-            ><span style="left: 40%">2K</span><span style="left: 60%">3K</span
-            ><span style="left: 80%">4K</span><span style="left: 100%">5K</span>
-          </div>
-          <p class="label caption">Illustrative screens · Fictional runners</p>
+            <svg class="icon" aria-hidden="true">
+              <use href="/assets/icons.svg?v=pacer1#pause" />
+            </svg>
+          </button>
         </div>
       </section>
 
       <section
         class="section chase-section race-demo"
+        id="fair-start"
         aria-labelledby="demo-title"
         data-race-demo="compact"
       >
         <div class="wrap">
           <div class="section-head demo-toolbar" data-reveal>
-            <p class="label eyebrow">One course. Two ways to race.</p>
-            <h2 id="demo-title">Take the lead. Take it back.</h2>
+            <p class="signal">
+              <span class="stripes" aria-hidden="true"></span>Fair start vs.
+              Same start
+            </p>
+            <h2 id="demo-title">One course. Two ways to race.</h2>
             <p class="demo-explanation" data-explanation>
-              Your pace sets your start. Same route. First across wins.
+              Slower runners start first. First across the line wins.
             </p>
-            <p class="soon-note">
-              <span class="soon-tag">Coming soon</span>The flame for the leader.
-              Today the live screen marks the Leader and shows estimated gaps.
-            </p>
-            <div class="segmented" role="group" aria-label="Race start style">
+            <div
+              hidden
+              class="segmented"
+              role="group"
+              aria-label="Race start style"
+            >
               <button data-mode="fair" aria-pressed="true">Fair start</button
               ><button data-mode="same" aria-pressed="false">Same start</button>
             </div>
@@ -246,31 +211,401 @@
         </div>
       </section>
 
-      <div class="wrap divider">
-        <div class="ruler" aria-hidden="true">
-          <svg viewBox="0 0 500 8" preserveAspectRatio="none">
-            <path
-              d="M0 0V8M20 0V4M40 0V4M60 0V4M80 0V4M100 0V8M120 0V4M140 0V4M160 0V4M180 0V4M200 0V8M220 0V4M240 0V4M260 0V4M280 0V4M300 0V8M320 0V4M340 0V4M360 0V4M380 0V4M400 0V8M420 0V4M440 0V4M460 0V4M480 0V4M500 0V8"
-            /></svg
-          ><span style="left: 0%">0K</span><span style="left: 20%">1K</span
-          ><span style="left: 40%">2K</span><span style="left: 60%">3K</span
-          ><span style="left: 80%">4K</span><span style="left: 100%">5K</span>
+      <section
+        class="section studio"
+        id="runner"
+        aria-labelledby="studio-title"
+      >
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <p class="signal">
+              <span class="stripes" aria-hidden="true"></span>In the latest beta
+              builds
+            </p>
+            <h2 id="studio-title">Make it yours.</h2>
+          </div>
+          <div class="tuning">
+            <article data-reveal>
+              <h3>Your runner</h3>
+              <p>
+                Pick a kit for your Pacer on the chase rail. For a quieter view,
+                switch to Refined in Settings.
+              </p>
+              <div class="kit-preview">
+                <span class="sprite" aria-hidden="true"></span>
+                <div class="kits" hidden>
+                  <p>Kit <b data-colour>Flame</b></p>
+                  <div role="group" aria-label="Preview a kit colour">
+                    <button
+                      type="button"
+                      title="Flame"
+                      style="--dye: #ff5500"
+                      aria-label="Flame"
+                      aria-pressed="true"
+                      data-kit="0"
+                    >
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/assets/icons.svg?v=pacer1#check" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      title="Cobalt"
+                      style="--dye: #508dfa"
+                      aria-label="Cobalt"
+                      aria-pressed="false"
+                      data-kit="1"
+                    >
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/assets/icons.svg?v=pacer1#check" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      title="Mint"
+                      style="--dye: #59e7bc"
+                      aria-label="Mint"
+                      aria-pressed="false"
+                      data-kit="2"
+                    >
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/assets/icons.svg?v=pacer1#check" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      title="Orchid"
+                      style="--dye: #d496ff"
+                      aria-label="Orchid"
+                      aria-pressed="false"
+                      data-kit="3"
+                    >
+                      <svg class="icon" aria-hidden="true">
+                        <use href="/assets/icons.svg?v=pacer1#check" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="round"
+                  data-stride
+                  hidden
+                  title="Pause Pacer"
+                  aria-label="Pause Pacer"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#pause" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+            <article data-reveal>
+              <h3>Your race voice</h3>
+              <p>
+                Hear a cue from each coach. In the app, choose a voice for your
+                countdown and distance updates.
+              </p>
+              <div class="voices">
+                <a href="/assets/coach/A-pressure.mp3" data-voice
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#play" /></svg
+                  ><span>A · US female</span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#audio-lines" /></svg
+                ></a>
+                <a href="/assets/coach/B-pressure.mp3" data-voice
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#play" /></svg
+                  ><span>B · US male</span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#audio-lines" /></svg
+                ></a>
+                <a href="/assets/coach/C-pressure.mp3" data-voice
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#play" /></svg
+                  ><span>C · UK female</span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#audio-lines" /></svg
+                ></a>
+                <a href="/assets/coach/D-pressure.mp3" data-voice
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#play" /></svg
+                  ><span>D · UK male</span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="/assets/icons.svg?v=pacer1#audio-lines" /></svg
+                ></a>
+              </div>
+              <p class="voice-line" aria-live="polite">
+                “You’re closing the gap. Keep it up.”
+              </p>
+            </article>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section
+        class="section tour"
+        id="race-day"
+        aria-labelledby="sequence-title"
+      >
+        <div class="wrap">
+          <p class="signal">
+            <span class="stripes" aria-hidden="true"></span>Inside Catchfire
+          </p>
+          <h2 id="sequence-title">Race day, step by step.</h2>
+          <ol class="tour-steps">
+            <li>
+              <h3>
+                <span class="num">01</span>Pick a race<svg
+                  class="icon"
+                  aria-hidden="true"
+                >
+                  <use href="/assets/icons.svg?v=pacer1#chevron-right" />
+                </svg>
+              </h3>
+              <div id="step-1">
+                <p>
+                  Choose a mapped 5K or open a friend’s invitation. Join a Fair
+                  start race with your recent 5K time.
+                </p>
+                <figure>
+                  <img
+                    class="plate"
+                    src="/assets/screens/app-find.webp?v=a16334a7126c"
+                    srcset="
+                      /assets/screens/app-find.webp?v=a16334a7126c       780w,
+                      /assets/screens/app-find-1170.webp?v=e6ae33d44877 1170w
+                    "
+                    sizes="350px"
+                    width="780"
+                    height="1084"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Find screen with two fictional races this week, including the Central Park 5K hosted by Ava, each with its day, time, distance and runners joined."
+                  />
+                </figure>
+              </div>
+            </li>
+            <li>
+              <h3>
+                <span class="num">02</span>Meet at the start<svg
+                  class="icon"
+                  aria-hidden="true"
+                >
+                  <use href="/assets/icons.svg?v=pacer1#chevron-right" />
+                </svg>
+              </h3>
+              <div id="step-2">
+                <p>
+                  Check your meeting point and personal start time. Set a
+                  reminder, allow background location and choose your audio
+                  updates.
+                </p>
+                <figure>
+                  <img
+                    class="plate"
+                    src="/assets/screens/app-your-start.webp?v=af62a404cfeb"
+                    srcset="
+                      /assets/screens/app-your-start.webp?v=af62a404cfeb       780w,
+                      /assets/screens/app-your-start-1170.webp?v=ac5ca376a5b3 1170w
+                    "
+                    sizes="350px"
+                    width="780"
+                    height="1084"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Race details for a fictional 5K: the course map with the meeting point and finish, hosted by Ava, and your start at 8:03 AM."
+                  />
+                </figure>
+              </div>
+            </li>
+            <li>
+              <h3>
+                <span class="num">03</span>Arm your start<svg
+                  class="icon"
+                  aria-hidden="true"
+                >
+                  <use href="/assets/icons.svg?v=pacer1#chevron-right" />
+                </svg>
+              </h3>
+              <div id="step-3">
+                <p>
+                  Wait for GPS, then tap I’m ready. Your race clock runs from
+                  your assigned start, even if you stop for a breather.
+                </p>
+                <figure>
+                  <img
+                    class="plate"
+                    src="/assets/screens/app-start-line.webp?v=b8d8c9940eb7"
+                    srcset="
+                      /assets/screens/app-start-line.webp?v=b8d8c9940eb7       780w,
+                      /assets/screens/app-start-line-1170.webp?v=27f3b41dc837 1170w
+                    "
+                    sizes="350px"
+                    width="780"
+                    height="1084"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Start line: your start at 8:03 AM, in 1:42. Location allowed, GPS acquired, not recording yet. Tap I&rsquo;m ready to start your clock at 8:03 AM."
+                  />
+                </figure>
+              </div>
+            </li>
+            <li>
+              <h3>
+                <span class="num">04</span>Chase the finish<svg
+                  class="icon"
+                  aria-hidden="true"
+                >
+                  <use href="/assets/icons.svg?v=pacer1#chevron-right" />
+                </svg>
+              </h3>
+              <div id="step-4">
+                <p>
+                  Watch your pace and course progress. Pacer shows estimated
+                  gaps in projected finish order, not your physical distance
+                  apart.
+                </p>
+                <figure>
+                  <img
+                    class="plate"
+                    src="/assets/screens/app-chase.webp?v=28885fc70058"
+                    srcset="
+                      /assets/screens/app-chase.webp?v=28885fc70058       780w,
+                      /assets/screens/app-chase-1170.webp?v=34d2591eb97c 1170w
+                    "
+                    sizes="350px"
+                    width="780"
+                    height="1084"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Recording screen: race time 6:48, 0.81 of 3.1 miles at 8:22 per mile, and course progress with 2.29 miles to go."
+                  />
+                </figure>
+              </div>
+            </li>
+            <li>
+              <h3>
+                <span class="num">05</span>See where you placed<svg
+                  class="icon"
+                  aria-hidden="true"
+                >
+                  <use href="/assets/icons.svg?v=pacer1#chevron-right" />
+                </svg>
+              </h3>
+              <div id="step-5">
+                <p>
+                  Your time is yours. Place depends on who crosses first. If the
+                  result is under review, wait for the final standings before
+                  sharing.
+                </p>
+                <figure>
+                  <img
+                    class="plate"
+                    src="/assets/screens/app-result.webp?v=52f6fcd4eb5b"
+                    srcset="
+                      /assets/screens/app-result.webp?v=52f6fcd4eb5b       780w,
+                      /assets/screens/app-result-1170.webp?v=4a3e74428070 1170w
+                    "
+                    sizes="350px"
+                    width="780"
+                    height="1084"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Final result for a fictional race: 2nd of 4 in 25:56, finish gaps of 0:06, 0:12 and 0:19 after the first finish, and Rematch and Share buttons."
+                  />
+                </figure>
+              </div>
+            </li>
+          </ol>
+          <p class="fine">Illustrative screens · Fictional runners</p>
+        </div>
+      </section>
+
+      <section class="section places" aria-labelledby="places-title">
+        <div class="wrap" data-reveal>
+          <p class="signal">
+            <svg class="icon" aria-hidden="true">
+              <use href="/assets/icons.svg?v=pacer1#map-pin" /></svg
+            >Course library
+          </p>
+          <h2 id="places-title">14 mapped 5Ks.<br />11 cities.</h2>
+          <p>
+            Choose a city in the app, pick a course and invite a friend. No
+            route drawing required.
+          </p>
+          <div class="cities">
+            <a href="/pilot-routes/?city=New%20York%20City#courses"
+              >New York City<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=London#courses"
+              >London<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Tokyo#courses"
+              >Tokyo<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Paris#courses"
+              >Paris<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Istanbul#courses"
+              >Istanbul<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Berlin#courses"
+              >Berlin<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Boston#courses"
+              >Boston<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Chicago#courses"
+              >Chicago<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Miami#courses"
+              >Miami<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=San%20Francisco#courses"
+              >San Francisco<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+            <a href="/pilot-routes/?city=Sydney#courses"
+              >Sydney<svg class="icon" aria-hidden="true">
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+            ></a>
+          </div>
+          <a class="text-link" href="/pilot-routes/"
+            >Explore all courses
+            <svg class="icon" aria-hidden="true">
+              <use href="/assets/icons.svg?v=pacer1#arrow-right" /></svg
+          ></a>
+        </div>
+      </section>
+
       <section class="section ways" aria-labelledby="ways-title">
         <div class="wrap">
           <div class="section-head" data-reveal>
-            <p class="label">Three ways in</p>
-            <h2 id="ways-title">Your run. Your kind of competition.</h2>
+            <p class="signal">
+              <span class="stripes" aria-hidden="true"></span>Three ways in
+            </p>
+            <h2 id="ways-title">How do you want to run?</h2>
           </div>
           <div class="columns section-body" data-reveal-group>
             <article class="column" data-reveal>
-              <p class="label num">01</p>
+              <p class="num">01</p>
               <h3>
                 <a href="/demo/#solo"
                   >Run solo
                   <svg class="icon" aria-hidden="true">
-                    <use href="/assets/icons.svg#arrow-up-right" /></svg
+                    <use
+                      href="/assets/icons.svg?v=pacer1#arrow-up-right"
+                    /></svg
                 ></a>
               </h3>
               <p>
@@ -281,7 +616,10 @@
               <img
                 class="plate"
                 src="/assets/screens/app-solo.webp?v=d75a2d441e34"
-                srcset="/assets/screens/app-solo.webp?v=d75a2d441e34 780w, /assets/screens/app-solo-1170.webp?v=7045f5ef1a45 1170w"
+                srcset="
+                  /assets/screens/app-solo.webp?v=d75a2d441e34       780w,
+                  /assets/screens/app-solo-1170.webp?v=7045f5ef1a45 1170w
+                "
                 sizes="320px"
                 width="780"
                 height="1224"
@@ -291,12 +629,14 @@
               />
             </article>
             <article class="column" data-reveal>
-              <p class="label num">02</p>
+              <p class="num">02</p>
               <h3>
                 <a href="/demo/#race"
                   >Race others
                   <svg class="icon" aria-hidden="true">
-                    <use href="/assets/icons.svg#arrow-up-right" /></svg
+                    <use
+                      href="/assets/icons.svg?v=pacer1#arrow-up-right"
+                    /></svg
                 ></a>
               </h3>
               <p>
@@ -307,7 +647,10 @@
               <img
                 class="plate"
                 src="/assets/screens/app-invitation.webp?v=3bda88e75d6d"
-                srcset="/assets/screens/app-invitation.webp?v=3bda88e75d6d 780w, /assets/screens/app-invitation-1170.webp?v=26bf9a6823d8 1170w"
+                srcset="
+                  /assets/screens/app-invitation.webp?v=3bda88e75d6d       780w,
+                  /assets/screens/app-invitation-1170.webp?v=26bf9a6823d8 1170w
+                "
                 sizes="320px"
                 width="780"
                 height="1224"
@@ -317,12 +660,14 @@
               />
             </article>
             <article class="column" data-reveal>
-              <p class="label num">03</p>
+              <p class="num">03</p>
               <h3>
                 <a href="/demo/#host"
                   >Organize a race
                   <svg class="icon" aria-hidden="true">
-                    <use href="/assets/icons.svg#arrow-up-right" /></svg
+                    <use
+                      href="/assets/icons.svg?v=pacer1#arrow-up-right"
+                    /></svg
                 ></a>
               </h3>
               <p>
@@ -333,7 +678,10 @@
               <img
                 class="plate"
                 src="/assets/screens/app-hosting.webp?v=fe6fcff2f16f"
-                srcset="/assets/screens/app-hosting.webp?v=fe6fcff2f16f 780w, /assets/screens/app-hosting-1170.webp?v=920a41caee33 1170w"
+                srcset="
+                  /assets/screens/app-hosting.webp?v=fe6fcff2f16f       780w,
+                  /assets/screens/app-hosting-1170.webp?v=920a41caee33 1170w
+                "
                 sizes="320px"
                 width="780"
                 height="1224"
@@ -347,228 +695,11 @@
         </div>
       </section>
 
-      <div class="wrap divider">
-        <div class="ruler" aria-hidden="true">
-          <svg viewBox="0 0 500 8" preserveAspectRatio="none">
-            <path
-              d="M0 0V8M20 0V4M40 0V4M60 0V4M80 0V4M100 0V8M120 0V4M140 0V4M160 0V4M180 0V4M200 0V8M220 0V4M240 0V4M260 0V4M280 0V4M300 0V8M320 0V4M340 0V4M360 0V4M380 0V4M400 0V8M420 0V4M440 0V4M460 0V4M480 0V4M500 0V8"
-            /></svg
-          ><span style="left: 0%">0K</span><span style="left: 20%">1K</span
-          ><span style="left: 40%">2K</span><span style="left: 60%">3K</span
-          ><span style="left: 80%">4K</span><span style="left: 100%">5K</span>
-        </div>
-      </div>
-      <section
-        class="section sequence"
-        aria-labelledby="sequence-title"
-        data-sequence
-      >
-        <div class="wrap grid">
-          <div class="section-head" data-reveal>
-            <p class="label">Race day, step by step</p>
-            <h2 id="sequence-title">From your start to the result.</h2>
-          </div>
-          <ol class="sequence-steps">
-            <li class="sequence-step" data-reveal>
-              <div>
-                <p class="label num">Step 01</p>
-                <h3>Join with your pace</h3>
-                <p>
-                  Your start time comes from a recent 5K time. Slower paces
-                  start first, so everyone races for the same finish. In Same
-                  start, everyone starts together.
-                </p>
-              </div>
-              <figure>
-                <img
-                  src="/assets/first-race/step-1-join.webp?v=77eac8ca06d4"
-                  width="1050"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Three fictional runners on one course: the slowest starts first at 8:01, you at 8:03, the fastest at 8:05, all racing for the same finish."
-                />
-              </figure>
-            </li>
-            <li class="sequence-step" data-reveal>
-              <div>
-                <p class="label num">Step 02</p>
-                <h3>Get ready at home</h3>
-                <p>
-                  Turn on race reminders and allow screen-lock recording before
-                  race day. Recording only begins when your race starts.
-                </p>
-              </div>
-              <figure>
-                <img
-                  src="/assets/first-race/step-2-get-ready.webp?v=c3391e10c8c1"
-                  width="1050"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Two settings ready before race day: race reminders 15 minutes before your start, and screen-lock recording with the phone in your pocket."
-                />
-              </figure>
-            </li>
-            <li class="sequence-step" data-reveal>
-              <div>
-                <p class="label num">Step 03</p>
-                <h3>At the start, tap I&rsquo;m ready</h3>
-                <p>
-                  Be at the meeting point a few minutes early. Tap I&rsquo;m
-                  ready, and your clock starts at your start time. Then put your
-                  phone away.
-                </p>
-              </div>
-              <figure>
-                <img
-                  src="/assets/first-race/step-3-start.webp?v=b4157c6f71fb"
-                  width="1050"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Start line for a fictional race: your start at 8:03 AM and an I&rsquo;m ready button. Tap now and your clock starts at 8:03 AM."
-                />
-              </figure>
-            </li>
-            <li class="sequence-step" data-reveal>
-              <div>
-                <p class="label num">Step 04</p>
-                <h3>Run and chase</h3>
-                <p>
-                  Everyone runs the same course. Catch the runners who started
-                  ahead of you, and hold off the ones behind. Positions and gaps
-                  are estimates.
-                </p>
-              </div>
-              <figure>
-                <img
-                  src="/assets/first-race/step-4-run.webp?v=af99f8f3714c"
-                  width="1050"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Four fictional runners spread along the same course, with you in second, chasing toward the same finish."
-                />
-              </figure>
-            </li>
-            <li class="sequence-step" data-reveal>
-              <div>
-                <p class="label num">Step 05</p>
-                <h3>Your result</h3>
-                <p>
-                  Catchfire saves your run when you reach the finish. Your time
-                  shows at once, and a place is given when the review is
-                  complete. Then share it, or set up a rematch.
-                </p>
-              </div>
-              <figure>
-                <img
-                  src="/assets/first-race/step-5-result.webp?v=37db786c3dc1"
-                  width="1050"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  alt="A fictional result moving from Under review, 25:56 with a place to come, to Final, 2nd of 4 in 25:56."
-                />
-              </figure>
-            </li>
-          </ol>
-          <p class="label caption sequence-caption">
-            The same five steps as the app&rsquo;s race guide · Fictional
-            runners
-          </p>
-        </div>
-      </section>
-
-      <section
-        class="section bone"
-        id="fair-start"
-        aria-labelledby="fair-title"
-      >
-        <div class="wrap grid">
-          <div class="fair-text" data-reveal>
-            <p class="label eyebrow">Fair start, explained</p>
-            <h2 id="fair-title">Your pace sets your start.</h2>
-            <p class="lead section-body">
-              A fair start is a pace-adjusted personal start. Slower paces start
-              first, so everyone races for the same finish.
-            </p>
-            <p>
-              It needs a recent 5K time, which you add when you join. Same start
-              needs no pace when it is unrestricted. Neither is a prediction,
-              and neither promises equal finishes. First across the line wins.
-            </p>
-          </div>
-          <figure class="fair-diagram" data-reveal>
-            <svg role="img" aria-labelledby="fair-svg-title fair-svg-desc">
-              <title id="fair-svg-title">
-                Fair start timeline for three fictional runners
-              </title>
-              <desc id="fair-svg-desc">
-                Ava, 6:00 per km, starts at 0:00. Ben, 5:30 per km, starts at
-                2:30. Cleo, 5:00 per km, starts at 5:00. All three run the same
-                5K route.
-              </desc>
-              <text x="0" y="16">
-                <tspan class="d-name">Ava</tspan>
-                <tspan class="d-meta" dx="10">6:00 /km · starts first</tspan>
-              </text>
-              <rect class="d-lead" x="0" y="28" width="100%" height="24" />
-              <text x="0" y="100">
-                <tspan class="d-name">Ben</tspan>
-                <tspan class="d-meta" dx="10">5:30 /km · starts at 2:30</tspan>
-              </text>
-              <line class="d-wait" x1="0" x2="33.33%" y1="124" y2="124" />
-              <rect
-                class="d-run"
-                x="33.33%"
-                y="112"
-                width="66.67%"
-                height="24"
-              />
-              <text x="0" y="184">
-                <tspan class="d-name">Cleo</tspan>
-                <tspan class="d-meta" dx="10">
-                  5:00 /km · starts last, at 5:00
-                </tspan>
-              </text>
-              <line class="d-wait" x1="0" x2="66.67%" y1="208" y2="208" />
-              <rect
-                class="d-run"
-                x="66.67%"
-                y="196"
-                width="33.33%"
-                height="24"
-              />
-              <line class="d-axis" x1="0" x2="100%" y1="252" y2="252" />
-              <line class="d-axis" x1="0.5" x2="0.5" y1="252" y2="260" />
-              <line class="d-axis" x1="33.33%" x2="33.33%" y1="252" y2="260" />
-              <line class="d-axis" x1="66.67%" x2="66.67%" y1="252" y2="260" />
-              <line class="d-axis" x1="99.9%" x2="99.9%" y1="252" y2="260" />
-              <text class="d-tick" x="0" y="280">0:00</text>
-              <text class="d-tick" x="33.33%" y="280" text-anchor="middle">
-                2:30
-              </text>
-              <text class="d-tick" x="66.67%" y="280" text-anchor="middle">
-                5:00
-              </text>
-              <text class="d-tick" x="100%" y="280" text-anchor="end">
-                7:30
-              </text>
-            </svg>
-            <figcaption class="label caption">
-              Minutes after the first start · Fictional runners
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
       <section class="section save" aria-labelledby="save-title">
         <div class="wrap">
           <div class="section-head" data-reveal>
-            <p class="label">Your effort goes with you</p>
-            <h2 id="save-title">Save the run. Keep the story.</h2>
+            <p class="label">After the finish</p>
+            <h2 id="save-title">Keep your run.</h2>
             <p>
               Just runs stay on your phone. Finished races go where you choose,
               when you ask.
@@ -598,24 +729,12 @@
             </article>
           </div>
           <p class="fine section-body">
-            Health Connect is under Android testing and is not enabled in the
-            production profile. No automatic third-party sync.
+            No automatic third-party sync.
             <a href="/support/#saving">Saving and compatibility</a>
           </p>
         </div>
       </section>
 
-      <div class="wrap divider">
-        <div class="ruler" aria-hidden="true">
-          <svg viewBox="0 0 500 8" preserveAspectRatio="none">
-            <path
-              d="M0 0V8M20 0V4M40 0V4M60 0V4M80 0V4M100 0V8M120 0V4M140 0V4M160 0V4M180 0V4M200 0V8M220 0V4M240 0V4M260 0V4M280 0V4M300 0V8M320 0V4M340 0V4M360 0V4M380 0V4M400 0V8M420 0V4M440 0V4M460 0V4M480 0V4M500 0V8"
-            /></svg
-          ><span style="left: 0%">0K</span><span style="left: 20%">1K</span
-          ><span style="left: 40%">2K</span><span style="left: 60%">3K</span
-          ><span style="left: 80%">4K</span><span style="left: 100%">5K</span>
-        </div>
-      </div>
       <section class="section" aria-labelledby="answers-title">
         <div class="wrap grid answers-layout">
           <div class="section-head" data-reveal>
@@ -654,9 +773,18 @@
             <details>
               <summary>Can my phone stay in my pocket?</summary>
               <p>
-                Yes. Allow screen-lock recording before race day, then tap
-                I&rsquo;m ready at the start and put your phone away. Recording
-                only begins when your race starts.
+                Allow screen-lock recording before race day. Keep the screen on
+                until Go for the countdown. In supported builds you can opt into
+                locked coach cues. Playback and recording depend on device
+                settings.
+              </p>
+            </details>
+            <details>
+              <summary>What if I lose signal?</summary>
+              <p>
+                If an upload pauses, keep the app installed and reconnect.
+                Follow any retry prompt. A lost GPS fix is different: missing
+                distance may not be recoverable.
               </p>
             </details>
             <details>
@@ -675,10 +803,9 @@
             <details>
               <summary>What kind of race is this?</summary>
               <p>
-                Free, unofficial running races. Catchfire races are not official
-                events and are not sanctioned by any city, park authority, road
-                authority, federation, or governing body unless expressly stated
-                in writing.
+                Free, runner-organized races on shared routes. A mapped course
+                is not a booked event. Check local access and conditions before
+                running.
               </p>
             </details>
             <details>
@@ -701,13 +828,27 @@
         </div>
       </section>
 
-      <section class="section bone join" id="beta" aria-labelledby="beta-title">
+      <section
+        class="section join closing"
+        id="beta"
+        aria-labelledby="beta-title"
+      >
+        <img
+          class="race-photo"
+          width="1942"
+          height="809"
+          loading="lazy"
+          src="/assets/solo-morning.webp"
+          alt=""
+        />
         <div class="wrap" data-reveal>
-          <p class="label eyebrow">Join the beta</p>
+          <p class="signal">
+            <span class="stripes" aria-hidden="true"></span>Join the beta
+          </p>
           <h2 id="beta-title">Come run with us.</h2>
           <p class="lead">
-            Catchfire is in free beta on iPhone and Android. Request access for
-            your device; we will send the testing instructions.
+            Free by invitation on iPhone and Android. Request access by email
+            and we’ll send testing instructions.
           </p>
           <div class="actions">
             <a
@@ -715,20 +856,17 @@
               href="mailto:support@catchfire.run?subject=Catchfire%20iPhone%20beta%20access"
               >Request iPhone access
               <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg#arrow-up-right" /></svg></a
+                <use
+                  href="/assets/icons.svg?v=pacer1#arrow-up-right"
+                /></svg></a
             ><a
               class="button secondary"
               href="mailto:support@catchfire.run?subject=Catchfire%20Android%20beta%20access"
               >Request Android access
               <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg#arrow-up-right" /></svg
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
             ></a>
           </div>
-          <p class="fine">
-            iPhone testing uses TestFlight. Android testing uses Google Play
-            internal testing. Access is by invitation, not a public store
-            launch.
-          </p>
         </div>
       </section>
     </main>
@@ -747,7 +885,9 @@
               ><a href="/#beta">Join the beta</a>
             </nav>
             <nav aria-label="Support">
-              <p class="label">Support</p>
+              <p class="signal">
+                <span class="stripes" aria-hidden="true"></span>Support
+              </p>
               <a href="/support/">Help and answers</a
               ><a href="/support/#saving">Saving and compatibility</a
               ><a href="mailto:support@catchfire.run">support@catchfire.run</a>
@@ -762,7 +902,7 @@
         <p class="footer-mark" aria-hidden="true">CATCHFIRE</p>
         <div class="footer-note">
           <span>&copy; 2026 ElseBranch Inc. All rights reserved.</span
-          ><span>Free running beta. Unofficial community challenges.</span>
+          ><span>Free running beta. Community races.</span>
         </div>
       </div>
     </footer>

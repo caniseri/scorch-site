@@ -51,10 +51,11 @@
     />
     <link rel="stylesheet" href="/styles.css?v=eac81879a46a" />
     <script src="/site.mjs?v=20261211" type="module"></script>
-    <link rel="stylesheet" href="/race-demo.css?v=20261211" />
-    <script src="/race-demo.mjs?v=20261211" type="module"></script>
+    <link rel="stylesheet" href="/race-demo.css?v=pacer1" />
+    <script src="/race-demo.mjs?v=pacer1" type="module"></script>
+    <link rel="stylesheet" href="/pacer.css?v=1" />
   </head>
-  <body class="has-index">
+  <body class="campaign has-index">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="header" data-header>
       <nav class="nav wrap" aria-label="Main">
@@ -67,11 +68,15 @@
           />CATCHFIRE</a
         >
         <div class="links" id="site-links">
-          <a href="/demo/">How it works</a><a href="/pilot-routes/">Routes</a
-          ><a href="/support/">Support</a
+          <a href="/demo/">How it works</a><a href="/#race-day">Race day</a
+          ><a href="/pilot-routes/">Routes</a><a href="/support/">Support</a
           ><a class="links-cta" href="/#beta">Join the beta</a>
         </div>
-        <a class="button primary nav-cta" href="/#beta">Join the beta</a>
+        <a class="button primary nav-cta" href="/#beta"
+          >Join the beta
+          <svg class="icon" aria-hidden="true">
+            <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+        ></a>
         <button
           class="icon-button menu-toggle"
           aria-label="Open navigation"
@@ -80,17 +85,20 @@
           title="Open navigation"
         >
           <svg class="icon" aria-hidden="true">
-            <use href="/assets/icons.svg#menu" />
+            <use href="/assets/icons.svg?v=pacer1#menu" />
           </svg>
         </button>
       </nav>
     </header>
     <main id="main">
       <header class="page-head wrap">
-        <p class="label">How it works</p>
+        <p class="signal">
+          <span class="stripes" aria-hidden="true"></span>How it works
+        </p>
         <h1 class="display">Your first run.<br />Your way.</h1>
         <p class="lead">
-          Choose the run you came for. The details arrive when you need them.
+          Head out solo or race friends on the same course. With Fair start, you
+          don’t have to be the fastest runner to win.
         </p>
       </header>
       <nav class="page-index" aria-label="On this page" data-index>
@@ -157,7 +165,10 @@
             <img
               class="plate"
               src="/assets/screens/app-solo.webp?v=d75a2d441e34"
-              srcset="/assets/screens/app-solo.webp?v=d75a2d441e34 780w, /assets/screens/app-solo-1170.webp?v=7045f5ef1a45 1170w"
+              srcset="
+                /assets/screens/app-solo.webp?v=d75a2d441e34       780w,
+                /assets/screens/app-solo-1170.webp?v=7045f5ef1a45 1170w
+              "
               sizes="360px"
               width="780"
               height="1224"
@@ -222,9 +233,10 @@
                 <div>
                   <b>Tap I&rsquo;m ready, then race</b
                   ><span
-                    >At the start, tap I&rsquo;m ready and put your phone away.
-                    Your clock starts at your start time. Catchfire saves your
-                    run when you reach the finish.</span
+                    >Tap I&rsquo;m ready with GPS acquired. Keep your screen on
+                    for the countdown. Your clock runs from your assigned start,
+                    including stops. Catchfire saves your run at the
+                    finish.</span
                   >
                 </div>
               </li>
@@ -238,7 +250,10 @@
             <img
               class="plate"
               src="/assets/screens/app-race-details.webp?v=0e1e1d982569"
-              srcset="/assets/screens/app-race-details.webp?v=0e1e1d982569 780w, /assets/screens/app-race-details-1170.webp?v=a1758d81ea36 1170w"
+              srcset="
+                /assets/screens/app-race-details.webp?v=0e1e1d982569       780w,
+                /assets/screens/app-race-details-1170.webp?v=a1758d81ea36 1170w
+              "
               sizes="360px"
               width="780"
               height="1510"
@@ -264,13 +279,18 @@
             <p class="label eyebrow">03 · One course. Two ways to race.</p>
             <h2 id="chase-title">Take the lead. Take it back.</h2>
             <p class="demo-explanation" data-explanation>
-              Your pace sets your start. Same route. First across wins.
+              Slower runners start first. First across the line wins.
             </p>
-            <p class="soon-note">
-              <span class="soon-tag">Coming soon</span>The flame for the leader.
-              Today the live screen marks the Leader and shows estimated gaps.
+            <p>
+              Pacer shows estimated gaps in projected finish order. In this
+              replay, the flame follows the runner in front.
             </p>
-            <div class="segmented" role="group" aria-label="Race start style">
+            <div
+              hidden
+              class="segmented"
+              role="group"
+              aria-label="Race start style"
+            >
               <button data-mode="fair" aria-pressed="true">Fair start</button
               ><button data-mode="same" aria-pressed="false">Same start</button>
             </div>
@@ -299,8 +319,8 @@
               <p class="label num">01</p>
               <h3>Set the course</h3>
               <p>
-                Choose or draw a route. Set the time and pick Fair start or Same
-                start.
+                Choose a <a class="link" href="/pilot-routes/">mapped 5K</a> or
+                draw a route. Set the time and pick Fair start or Same start.
               </p>
             </article>
             <article class="cell" data-reveal>
@@ -372,7 +392,10 @@
             <img
               class="plate"
               src="/assets/screens/app-full-results.webp?v=e59fefc7cc71"
-              srcset="/assets/screens/app-full-results.webp?v=e59fefc7cc71 780w, /assets/screens/app-full-results-1170.webp?v=0f74bb567122 1170w"
+              srcset="
+                /assets/screens/app-full-results.webp?v=e59fefc7cc71       780w,
+                /assets/screens/app-full-results-1170.webp?v=0f74bb567122 1170w
+              "
               sizes="360px"
               width="780"
               height="1172"
@@ -401,13 +424,15 @@
               href="mailto:support@catchfire.run?subject=Catchfire%20iPhone%20beta%20access"
               >Request iPhone access
               <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg#arrow-up-right" /></svg></a
+                <use
+                  href="/assets/icons.svg?v=pacer1#arrow-up-right"
+                /></svg></a
             ><a
               class="button secondary"
               href="mailto:support@catchfire.run?subject=Catchfire%20Android%20beta%20access"
               >Request Android access
               <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg#arrow-up-right" /></svg
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
             ></a>
           </div>
           <p class="fine">
@@ -433,7 +458,9 @@
               ><a href="/#beta">Join the beta</a>
             </nav>
             <nav aria-label="Support">
-              <p class="label">Support</p>
+              <p class="signal">
+                <span class="stripes" aria-hidden="true"></span>Support
+              </p>
               <a href="/support/">Help and answers</a
               ><a href="/support/#saving">Saving and compatibility</a
               ><a href="mailto:support@catchfire.run">support@catchfire.run</a>

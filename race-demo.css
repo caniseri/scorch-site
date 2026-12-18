@@ -262,3 +262,17 @@
     font-size: 13px;
   }
 }
+
+.chase-scene input[type="range"] {
+  width: 100%;
+  margin: 0;
+  display: block;
+  height: 44px;
+  accent-color: var(--ember);
+  cursor: pointer;
+}
+.chase-scene .soon-tag {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  letter-spacing: 0;
+}
