@@ -16,29 +16,29 @@ export function startClock(offset) {
   return "8:" + mm + (ss ? ":" + String(ss).padStart(2, "0") : "") + " AM";
 }
 
-export function matchup(yourSeed, friendSeed, improvement, fair) {
-  const reference = Math.max(yourSeed, friendSeed);
-  const runners = [yourSeed, friendSeed].map((seed, i) => {
+export function matchup(yourSeed, rivalSeed, improvement, fair) {
+  const reference = Math.max(yourSeed, rivalSeed);
+  const runners = [yourSeed, rivalSeed].map((seed, i) => {
     const start = fair ? reference - seed : 0;
     const time = i ? seed : seed - improvement;
     return { start, time, finish: start + time };
   });
-  const [you, friend] = runners;
-  const gap = friend.finish - you.finish;
-  const lead = friend.start - you.start;
+  const [you, rival] = runners;
+  const gap = rival.finish - you.finish;
+  const lead = rival.start - you.start;
   return {
     runners,
-    end: Math.max(you.finish, friend.finish),
-    first: Math.min(you.finish, friend.finish),
+    end: Math.max(you.finish, rival.finish),
+    first: Math.min(you.finish, rival.finish),
     headStart: !lead
       ? "You start together."
-      : (lead > 0 ? "You start " : "Your friend starts ") +
+      : (lead > 0 ? "You start " : "Your rival starts ") +
         durationLabel(Math.abs(lead)) +
         " earlier.",
     result:
       gap === 0
         ? "You finish together."
-        : (gap > 0 ? "You win by " : "Your friend wins by ") +
+        : (gap > 0 ? "You win by " : "Your rival wins by ") +
           durationLabel(Math.abs(gap)) +
           ".",
   };

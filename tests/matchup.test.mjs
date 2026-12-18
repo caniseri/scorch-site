@@ -39,18 +39,18 @@ test("the seed sets the start, not the simulated race-day time", () => {
   assert.equal(position(race.runners[1], race.first), 1425 / 1440);
   assert.equal(
     matchup(1800, 1440, -15, true).result,
-    "Your friend wins by 0:15.",
+    "Your rival wins by 0:15.",
   );
   assert.equal(
     matchup(1800, 1440, 15, false).result,
-    "Your friend wins by 5:45.",
+    "Your rival wins by 5:45.",
   );
 });
 test("reversed starts, ties and second-precision offsets", () => {
   const race = matchup(1440, 1801, 0, true);
   assert.equal(startClock(race.runners[0].start), "8:06:01 AM");
   assert.equal(race.result, "You finish together.");
-  assert.equal(race.headStart, "Your friend starts 6:01 earlier.");
+  assert.equal(race.headStart, "Your rival starts 6:01 earlier.");
   assert.equal(matchup(1200, 1200, 0, true).headStart, "You start together.");
   assert.equal(matchup(3600, 600, 0, false).end, 3600);
 });
