@@ -1,0 +1,336 @@
+.catalog .wrap {
+  max-width: 1260px;
+}
+.courses .catalog {
+  padding-top: 36px;
+}
+.courses .catalog-head {
+  gap: 12px;
+}
+.catalog-head .catalog-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.catalog-actions label {
+  font-size: 15px;
+}
+.catalog-actions select {
+  min-width: 165px;
+  font-size: 16px;
+  padding-inline: 12px;
+}
+.catalog-actions button {
+  min-height: 48px;
+  font-size: 15px;
+  padding: 0 16px;
+  gap: 8px;
+}
+.catalog-actions .icon {
+  width: 19px;
+}
+.catalog .catalog-head + p {
+  margin: 16px 0 0;
+  max-width: 76ch;
+  font-size: 16px;
+}
+#city-message {
+  margin: 10px 0 0;
+  color: #ffad81;
+  font-size: 15px;
+}
+#city-message:empty {
+  display: none;
+}
+.atlas {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1020/432;
+  margin: 32px auto 22px;
+  background:
+    linear-gradient(90deg, #212121 1px, transparent 1px) 0 0/8.3333% 100%,
+    linear-gradient(#212121 1px, transparent 1px) 0 0/100% 16.6667%,
+    #141414;
+  border: 1px solid #323232;
+  border-radius: 8px;
+}
+.atlas:before {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  aspect-ratio: 1020/432;
+  background: url("/assets/land.svg") center/100% 100% no-repeat;
+}
+.atlas svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  stroke: #ff9759;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.atlas button,
+.atlas i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.atlas i {
+  background: #ff681f;
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 3px #101010;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.atlas button {
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid #787878;
+  color: white;
+  border-radius: 6px;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 15px;
+  padding-inline: 11px;
+  white-space: nowrap;
+  z-index: 1;
+}
+.atlas button:is(:hover, [aria-pressed="true"]) {
+  background: var(--ember);
+  color: #101010;
+  border-color: var(--ember);
+}
+.atlas button[aria-pressed="true"] + i {
+  background: white;
+}
+.catalog [data-count] {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  margin-top: 24px;
+}
+.catalog .thumbnail {
+  max-width: 78px;
+  height: 54px;
+  color: #ff783b;
+}
+.catalog summary:has(.thumbnail) {
+  grid-template-columns: 90px 19% 1fr 120px 20px;
+}
+.route-inset {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 6%;
+  padding: 8px 0 36px;
+  align-items: center;
+}
+.route-inset:not(:has(figure:not([hidden]))) {
+  display: block;
+}
+.route-inset figure {
+  background:
+    linear-gradient(#242424 1px, transparent 1px) center/32px 32px,
+    linear-gradient(90deg, #242424 1px, transparent 1px) center/32px 32px,
+    #151515;
+  border-radius: 8px;
+  border: 1px solid #363636;
+  padding: 16px;
+}
+.route-inset figure svg {
+  display: block;
+  width: 100%;
+  height: 252px;
+}
+.route-inset figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  margin-top: 12px;
+}
+.route-inset figcaption span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.route-inset figcaption span:before,
+.route-inset .together:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+.route-inset .together {
+  gap: 8px;
+}
+.route-inset figcaption span + span:before,
+.route-inset .together:before {
+  background: #ff793c;
+  border-color: #ff793c;
+}
+.route-inset .together:before {
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #111 inset;
+  width: 16px;
+  height: 16px;
+}
+.catalog .route-inset dl {
+  margin: 0;
+  padding-bottom: 16px;
+}
+.route-inset .share-tools {
+  margin: 0;
+}
+.route-inset .share-tools .button {
+  min-height: 46px;
+  border: 1px solid #737373;
+  padding: 8px 18px;
+  font-size: 15px;
+  gap: 10px;
+}
+.catalog .credits {
+  max-width: none;
+  margin-top: 24px;
+  color: #bbb;
+}
+.courses .join a.button,
+.campaign .bone.join a.button {
+  margin-top: 24px;
+}
+@media (max-width: 1100px) {
+  .atlas button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .catalog summary:has(.thumbnail) {
+    grid-template-columns: 70px 18% 1fr 110px 18px;
+    gap: 14px;
+  }
+  .catalog .thumbnail {
+    width: 66px;
+  }
+}
+@media (max-width: 850px) {
+  .atlas {
+    aspect-ratio: 1.65;
+  }
+  .atlas button {
+    width: 46px;
+    padding: 0;
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .route-inset {
+    grid-template-columns: 40% 1fr;
+    gap: 5%;
+  }
+  .catalog summary:has(.thumbnail) {
+    font-size: 17px;
+  }
+  .catalog .catalog-actions {
+    margin-top: 4px;
+  }
+  .catalog .route-inset dl div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .atlas {
+    aspect-ratio: 1.45;
+    margin-top: 22px;
+  }
+  .catalog summary:has(.thumbnail) {
+    grid-template-columns: 58px 1fr 18px;
+    gap: 4px 14px;
+  }
+  .catalog .thumbnail {
+    grid-column: 1;
+    grid-row: 1/4;
+    width: 54px;
+  }
+  .catalog summary:has(.thumbnail):after {
+    grid-column: 3;
+    grid-row: 1/4;
+  }
+  .catalog summary:has(.thumbnail) :is(span, b, small) {
+    grid-column: 2;
+  }
+  .catalog summary:has(.thumbnail) span,
+  .catalog summary small {
+    font-size: 14px;
+  }
+  .catalog .catalog-actions {
+    flex: 1 0 100%;
+    gap: 8px;
+  }
+  .catalog-actions label {
+    gap: 8px;
+    flex: 1;
+  }
+  .catalog-actions select {
+    min-width: 0;
+    flex: 1;
+  }
+  .catalog .catalog-actions button {
+    padding: 0 10px;
+  }
+  .catalog .catalog-head + p {
+    font-size: 14px;
+  }
+  .catalog .route-inset {
+    display: block;
+  }
+  .route-inset figure svg {
+    height: 190px;
+  }
+  .route-inset figure {
+    padding: 10px;
+  }
+  .campaign.courses .course-intro {
+    padding-top: 210px;
+    padding-bottom: 38px;
+  }
+  .route-inset dd {
+    font-size: 16px;
+  }
+}
+@media (max-width: 550px) {
+  .atlas {
+    aspect-ratio: 1.08;
+  }
+  .atlas button {
+    width: 44px;
+    font-size: 12px;
+  }
+  .atlas i {
+    width: 6px;
+    height: 6px;
+    box-shadow: 0 0 0 1px #101010;
+  }
+  .catalog .catalog-actions label {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 350px) {
+  .catalog .catalog-actions button {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  .catalog .catalog-actions select {
+    padding-inline: 6px;
+  }
+  .atlas {
+    aspect-ratio: 0.96;
+  }
+}
