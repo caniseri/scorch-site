@@ -26,6 +26,10 @@ const names = [
   "smartphone",
   "shield-check",
   "chevron-down",
+  "map-pin",
+  "audio-lines",
+  "arrow-down",
+  "chevron-right",
 ];
 const escape = (value) =>
   String(value)

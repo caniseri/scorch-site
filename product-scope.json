@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-11",
+  "reviewed": "2026-12-18",
   "distribution": "Invitation-only beta; request platform access. Do not infer installed-build availability from production flags.",
   "capabilities": [
     {
@@ -85,7 +85,27 @@
     {
       "name": "Flame chase",
       "state": "planned",
-      "scope": "Coming soon. Shown on the site only as a labelled illustration; today the live screen marks the Leader with estimated gaps."
+      "scope": "Illustrated preview only. The flame is not part of the Pacer rail."
+    },
+    {
+      "name": "Pacer and Refined",
+      "state": "implemented",
+      "scope": "On-device runner customization and a quieter Refined option. Estimated gaps refer to projected finish order. No claims of runner or photo sharing."
+    },
+    {
+      "name": "Mapped 5Ks",
+      "state": "implemented",
+      "scope": "14 proposed courses in 11 cities. Not surveyed, reserved, closed to traffic or race listings. Two additional invite-only test courses excluded."
+    },
+    {
+      "name": "Coach voices",
+      "state": "implemented",
+      "scope": "Four bundled voice choices in supported builds. Optional playback of fixed cues with the screen locked depends on settings. No guaranteed playback."
+    },
+    {
+      "name": "Recovery",
+      "state": "implemented",
+      "scope": "Pending uploads can be retried. Missing GPS samples may leave gaps. Stopping during a scheduled race does not stop the clock."
     }
   ]
 }

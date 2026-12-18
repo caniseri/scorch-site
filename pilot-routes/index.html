@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Catchfire Routes | Choose, draw or just run</title>
+    <title>Catchfire Routes | Explore 14 mapped 5Ks</title>
     <meta
       name="description"
-      content="Choose a mapped route, draw a private course, or Just run without a preset route. Example routes are not live race listings."
+      content="Browse 14 mapped 5K courses in 11 cities for solo runs or races with friends. See each meeting point and finish."
     />
     <meta name="theme-color" content="#101010" />
     <meta name="referrer" content="no-referrer" />
     <link rel="canonical" href="https://catchfire.run/pilot-routes/" />
     <meta
       property="og:title"
-      content="Catchfire Routes | Choose, draw or just run"
+      content="Catchfire Routes | Explore 14 mapped 5Ks"
     />
     <meta
       property="og:description"
-      content="Choose a mapped route, draw a private course, or Just run without a preset route. Example routes are not live race listings."
+      content="Browse 14 mapped 5K courses in 11 cities for solo runs or races with friends. See each meeting point and finish."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://catchfire.run/pilot-routes/" />
@@ -54,8 +54,10 @@
     />
     <link rel="stylesheet" href="/styles.css?v=20261211" />
     <script src="/site.mjs?v=20261211" type="module"></script>
+    <link rel="stylesheet" href="/pacer.css?v=1" />
+    <script type="module" src="/pilot-routes/courses.mjs?v=1"></script>
   </head>
-  <body>
+  <body class="campaign courses">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="header" data-header>
       <nav class="nav wrap" aria-label="Main">
@@ -68,11 +70,15 @@
           />CATCHFIRE</a
         >
         <div class="links" id="site-links">
-          <a href="/demo/">How it works</a><a href="/pilot-routes/">Routes</a
-          ><a href="/support/">Support</a
+          <a href="/demo/">How it works</a><a href="/#race-day">Race day</a
+          ><a href="/pilot-routes/">Routes</a><a href="/support/">Support</a
           ><a class="links-cta" href="/#beta">Join the beta</a>
         </div>
-        <a class="button primary nav-cta" href="/#beta">Join the beta</a>
+        <a class="button primary nav-cta" href="/#beta"
+          >Join the beta
+          <svg class="icon" aria-hidden="true">
+            <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+        ></a>
         <button
           class="icon-button menu-toggle"
           aria-label="Open navigation"
@@ -81,31 +87,391 @@
           title="Open navigation"
         >
           <svg class="icon" aria-hidden="true">
-            <use href="/assets/icons.svg#menu" />
+            <use href="/assets/icons.svg?v=pacer1#menu" />
           </svg>
         </button>
       </nav>
     </header>
     <main id="main">
-      <header class="page-head wrap">
-        <p class="label">Routes</p>
-        <h1 class="display">Your course.<br />Not your constraint.</h1>
-        <p class="lead">
-          A shared route makes a race comparable. A solo run doesn't need one.
-        </p>
-      </header>
-
-      <div class="wrap divider">
-        <div class="ruler" aria-hidden="true">
-          <svg viewBox="0 0 500 8" preserveAspectRatio="none">
-            <path
-              d="M0 0V8M20 0V4M40 0V4M60 0V4M80 0V4M100 0V8M120 0V4M140 0V4M160 0V4M180 0V4M200 0V8M220 0V4M240 0V4M260 0V4M280 0V4M300 0V8M320 0V4M340 0V4M360 0V4M380 0V4M400 0V8M420 0V4M440 0V4M460 0V4M480 0V4M500 0V8"
-            /></svg
-          ><span style="left: 0%">0K</span><span style="left: 20%">1K</span
-          ><span style="left: 40%">2K</span><span style="left: 60%">3K</span
-          ><span style="left: 80%">4K</span><span style="left: 100%">5K</span>
+      <header class="course-intro">
+        <img
+          class="race-photo"
+          width="1942"
+          height="809"
+          fetchpriority="high"
+          src="/assets/solo-morning.webp"
+          alt=""
+        />
+        <div class="wrap">
+          <p class="signal">
+            <span class="stripes" aria-hidden="true"></span>14 mapped 5Ks · 11
+            cities
+          </p>
+          <h1>Find your <span>5K.</span></h1>
+          <p>
+            Pick a course for your next race or run it solo. Your city choice is
+            separate from the search for races near you.
+          </p>
+          <a class="button primary" href="#courses"
+            >Browse courses
+            <svg class="icon" aria-hidden="true">
+              <use href="/assets/icons.svg?v=pacer1#arrow-down" /></svg
+          ></a>
         </div>
-      </div>
+      </header>
+      <section
+        class="section catalog"
+        id="courses"
+        aria-labelledby="ideas-title"
+      >
+        <div class="wrap">
+          <div class="catalog-head">
+            <h2 id="ideas-title">Course library</h2>
+            <label hidden
+              >City
+              <select name="city">
+                <option value="">All cities</option>
+                <option>Berlin</option>
+                <option>Boston</option>
+                <option>Chicago</option>
+                <option>Istanbul</option>
+                <option>London</option>
+                <option>Miami</option>
+                <option>New York City</option>
+                <option>Paris</option>
+                <option>San Francisco</option>
+                <option>Sydney</option>
+                <option>Tokyo</option>
+              </select>
+            </label>
+          </div>
+          <p>
+            These are mapped suggestions, not race listings or surveyed
+            distances. Before hosting, check the path is clear of traffic and
+            get any required permissions.
+          </p>
+          <p class="fine" aria-live="polite" data-count>14 courses</p>
+          <details data-city="New York City">
+            <summary>
+              <span>New York City</span><b>Central Park Reservoir 5K</b
+              ><small>Loop</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>South end of the Reservoir track</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Run counterclockwise on the gravel track. Finish just before
+                  completing lap two. Keep single file.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>South shore, about 80 m before the start on lap two</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="New York City">
+            <summary>
+              <span>New York City</span><b>Prospect Park Drive 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>West Drive near Long Meadow</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Follow the running lane south past the lake, then north on
+                  East Drive. Watch for park vehicles.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>East Drive near the northeast end of Long Meadow</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="New York City">
+            <summary>
+              <span>New York City</span><b>Riverside Park 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Waterfront path at Pier i, W 70th St</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Run north along the river past the Boat Basin and through
+                  Cherry Walk. Use the pedestrian side at splits. Check access
+                  at W 79th St.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>West Harlem Piers waterfront, just north of W 125th St</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="New York City">
+            <summary>
+              <span>New York City</span><b>Central Park Harlem Hill 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Engineers' Gate at E 90th St</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Follow East Drive north around Harlem Hill, then West Drive
+                  south. Stay in the running lane and watch for park vehicles.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>West Drive just north of the 79th Street Transverse</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Miami">
+            <summary>
+              <span>Miami</span><b>Miami Beachwalk 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Beachwalk just north of 69th Street</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Head south on the shared Beachwalk to 37th Street. Keep beach
+                  access points clear.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Beachwalk at 37th Street</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="San Francisco">
+            <summary>
+              <span>San Francisco</span><b>Sunset Dunes 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Ocean-side promenade near Ulloa Street</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Run north on the ocean side. Cross to the inland promenade at
+                  Irving and head south to Taraval.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Inland promenade at Taraval Street</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="London">
+            <summary>
+              <span>London</span><b>Victoria Park East 5K</b><small>Loop</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Northeast bend of Northern Drive</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Follow the east park loop clockwise. Stay east of Grove Road.
+                  Finish just short of two laps.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Northern Drive, about 145 m before the start on lap two</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Paris">
+            <summary>
+              <span>Paris</span><b>Parc Monceau 5K</b><small>Loop</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Inside the park near the rotunda</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Follow the inner perimeter counterclockwise for five laps.
+                  Check gate hours.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Near the rotunda after five laps</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Istanbul">
+            <summary>
+              <span>Istanbul</span><b>Caddebostan waterfront 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Waterfront path at Dalyan</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Keep the sea on your right. Follow the shared coastal path
+                  through Caddebostan toward Bostanci.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Waterfront west of Bostanci pier</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Berlin">
+            <summary>
+              <span>Berlin</span><b>Tempelhofer Feld 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>West perimeter path north of the runway</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Follow the outer path south, then east and around the field.
+                  Check opening hours and event approval.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Northwest curve of the outer path</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Chicago">
+            <summary>
+              <span>Chicago</span><b>Lakefront Trail 5K</b
+              ><small>Point to point</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Pedestrian trail south of 31st Street Beach</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Head south to 53rd Street on the pedestrian trail, not the
+                  bike trail. Watch for park vehicles.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Lakefront Trail near 53rd Street</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Sydney">
+            <summary>
+              <span>Sydney</span><b>Sydney Park 5K</b><small>Loop</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Northwest park path near the brick kilns</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Head east, then clockwise on the park paths. Run two laps and
+                  about 670 m more.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Northeast path on lap three</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Tokyo">
+            <summary>
+              <span>Tokyo</span><b>Komazawa Olympic Park 5K</b
+              ><small>Loop</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>Northeast bend of the jogging track</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Run counterclockwise on the jogging track for two laps plus
+                  about 750 m. Use the footbridges and watch for service access.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>West side of the track on lap three</dd>
+              </div>
+            </dl>
+          </details>
+          <details data-city="Boston">
+            <summary>
+              <span>Boston</span><b>Jamaica Pond 5K</b><small>Loop</small>
+            </summary>
+            <dl>
+              <div>
+                <dt>Meet</dt>
+                <dd>East shore near the boathouse</dd>
+              </div>
+              <div>
+                <dt>Route</dt>
+                <dd>
+                  Run counterclockwise on the pond path. Continue about 300 m
+                  past lap two.
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>East shore north of the boathouse on lap three</dd>
+              </div>
+            </dl>
+          </details>
+        </div>
+      </section>
       <section class="section" aria-labelledby="modes-title">
         <div class="wrap">
           <div class="section-head" data-reveal>
@@ -141,100 +507,6 @@
         </div>
       </section>
 
-      <div class="wrap divider">
-        <div class="ruler" aria-hidden="true">
-          <svg viewBox="0 0 500 8" preserveAspectRatio="none">
-            <path
-              d="M0 0V8M20 0V4M40 0V4M60 0V4M80 0V4M100 0V8M120 0V4M140 0V4M160 0V4M180 0V4M200 0V8M220 0V4M240 0V4M260 0V4M280 0V4M300 0V8M320 0V4M340 0V4M360 0V4M380 0V4M400 0V8M420 0V4M440 0V4M460 0V4M480 0V4M500 0V8"
-            /></svg
-          ><span style="left: 0%">0K</span><span style="left: 20%">1K</span
-          ><span style="left: 40%">2K</span><span style="left: 60%">3K</span
-          ><span style="left: 80%">4K</span><span style="left: 100%">5K</span>
-        </div>
-      </div>
-      <section class="section" aria-labelledby="ideas-title">
-        <div class="wrap">
-          <div class="section-head" data-reveal>
-            <p class="label">NYC route ideas</p>
-            <h2 id="ideas-title">A few places to begin.</h2>
-            <p>
-              These are reference examples, not available races or inspected
-              courses. Check the actual route, access and conditions in the app
-              and on the ground.
-            </p>
-          </div>
-          <div class="section-body" data-reveal>
-            <table class="route-table" aria-labelledby="ideas-title">
-              <thead>
-                <tr>
-                  <th scope="col" class="r-num">No.</th>
-                  <th scope="col">Route</th>
-                  <th scope="col" class="r-val">Distance</th>
-                  <th scope="col" class="r-val">Elevation</th>
-                  <th scope="col" class="r-val">Type</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="r-num">01</td>
-                  <th scope="row">Central Park Full Loop</th>
-                  <td class="r-val">9.66 km</td>
-                  <td class="r-val">82 m</td>
-                  <td class="r-val">Loop</td>
-                </tr>
-                <tr>
-                  <td class="r-num">02</td>
-                  <th scope="row">Central Park Mid Loop</th>
-                  <td class="r-val">6.47 km</td>
-                  <td class="r-val">54 m</td>
-                  <td class="r-val">Loop</td>
-                </tr>
-                <tr>
-                  <td class="r-num">03</td>
-                  <th scope="row">Hudson Greenway 8K</th>
-                  <td class="r-val">8.29 km</td>
-                  <td class="r-val">18 m</td>
-                  <td class="r-val">Point to point</td>
-                </tr>
-                <tr>
-                  <td class="r-num">04</td>
-                  <th scope="row">Prospect Park Loop</th>
-                  <td class="r-val">5.38 km</td>
-                  <td class="r-val">38 m</td>
-                  <td class="r-val">Loop</td>
-                </tr>
-                <tr>
-                  <td class="r-num">05</td>
-                  <th scope="row">Roosevelt Island Loop</th>
-                  <td class="r-val">7.24 km</td>
-                  <td class="r-val">22 m</td>
-                  <td class="r-val">Loop</td>
-                </tr>
-                <tr>
-                  <td class="r-num">06</td>
-                  <th scope="row">Randall&rsquo;s Island Loop</th>
-                  <td class="r-val">8.39 km</td>
-                  <td class="r-val">36 m</td>
-                  <td class="r-val">Loop</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="fine section-body">
-            Catchfire does not inspect or close public routes. Distances and
-            elevation are approximate reference values; runners remain
-            responsible for conditions, access and other road or path users.
-          </p>
-          <p>
-            <a class="text-link" href="/demo/#solo"
-              >Choose your first run
-              <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg#arrow-right" /></svg
-            ></a>
-          </p>
-        </div>
-      </section>
-
       <section class="section bone join" id="beta" aria-labelledby="beta-title">
         <div class="wrap" data-reveal>
           <p class="label eyebrow">Join the beta</p>
@@ -249,13 +521,15 @@
               href="mailto:support@catchfire.run?subject=Catchfire%20iPhone%20beta%20access"
               >Request iPhone access
               <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg#arrow-up-right" /></svg></a
+                <use
+                  href="/assets/icons.svg?v=pacer1#arrow-up-right"
+                /></svg></a
             ><a
               class="button secondary"
               href="mailto:support@catchfire.run?subject=Catchfire%20Android%20beta%20access"
               >Request Android access
               <svg class="icon" aria-hidden="true">
-                <use href="/assets/icons.svg#arrow-up-right" /></svg
+                <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
             ></a>
           </div>
           <p class="fine">
@@ -281,7 +555,9 @@
               ><a href="/#beta">Join the beta</a>
             </nav>
             <nav aria-label="Support">
-              <p class="label">Support</p>
+              <p class="signal">
+                <span class="stripes" aria-hidden="true"></span>Support
+              </p>
               <a href="/support/">Help and answers</a
               ><a href="/support/#saving">Saving and compatibility</a
               ><a href="mailto:support@catchfire.run">support@catchfire.run</a>

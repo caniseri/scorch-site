@@ -54,8 +54,9 @@
     />
     <link rel="stylesheet" href="/styles.css?v=20261211" />
     <script src="/site.mjs?v=20261211" type="module"></script>
+    <link rel="stylesheet" href="/pacer.css?v=1" />
   </head>
-  <body>
+  <body class="campaign help">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="header" data-header>
       <nav class="nav wrap" aria-label="Main">
@@ -68,11 +69,15 @@
           />CATCHFIRE</a
         >
         <div class="links" id="site-links">
-          <a href="/demo/">How it works</a><a href="/pilot-routes/">Routes</a
-          ><a href="/support/">Support</a
+          <a href="/demo/">How it works</a><a href="/#race-day">Race day</a
+          ><a href="/pilot-routes/">Routes</a><a href="/support/">Support</a
           ><a class="links-cta" href="/#beta">Join the beta</a>
         </div>
-        <a class="button primary nav-cta" href="/#beta">Join the beta</a>
+        <a class="button primary nav-cta" href="/#beta"
+          >Join the beta
+          <svg class="icon" aria-hidden="true">
+            <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
+        ></a>
         <button
           class="icon-button menu-toggle"
           aria-label="Open navigation"
@@ -81,15 +86,17 @@
           title="Open navigation"
         >
           <svg class="icon" aria-hidden="true">
-            <use href="/assets/icons.svg#menu" />
+            <use href="/assets/icons.svg?v=pacer1#menu" />
           </svg>
         </button>
       </nav>
     </header>
     <main id="main">
       <header class="page-head wrap">
-        <p class="label">Support</p>
-        <h1 class="display">Keep your next run simple.</h1>
+        <p class="signal">
+          <span class="stripes" aria-hidden="true"></span>Support
+        </p>
+        <h1 class="display">Runner support.</h1>
         <p class="lead">
           For help, include your device model, iOS or Android version, Catchfire
           build number, and the screen where it happened.
@@ -98,7 +105,7 @@
           <a class="button primary" href="mailto:support@catchfire.run"
             >Contact support
             <svg class="icon" aria-hidden="true">
-              <use href="/assets/icons.svg#arrow-up-right" /></svg
+              <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
           ></a>
         </div>
         <p class="fine caption">
@@ -164,6 +171,43 @@
                   within the 48-hour grace period, or reschedule or cancel.
                   After 48 hours, reschedule before starting. Do not assume your
                   original calendar copy has changed.
+                </p>
+              </details>
+              <details>
+                <summary>How do I change my runner?</summary>
+                <p>
+                  In builds with Pacer, open Profile, then Your runner. Choose
+                  your look and tap Use this runner. In Settings, open
+                  Preferences and change Race style to Refined for a quieter
+                  view. Your look stays on this device.
+                </p>
+              </details>
+              <details>
+                <summary>Can I change the coach voice?</summary>
+                <p>
+                  In supported builds, open Settings, then Location and
+                  recording and Race voice. Preview voices A to D or choose
+                  System voice. Turn on Audio updates at the start line. Play
+                  coach when locked is opt-in for bundled cues, not the system
+                  voice or every spoken number. Keep the screen on until Go to
+                  hear the countdown.
+                </p>
+              </details>
+              <details>
+                <summary>Can I pause a race?</summary>
+                <p>
+                  You can pause a solo run. In a race the clock keeps running
+                  when you stop. Withdrawing ends your race without a finish.
+                </p>
+              </details>
+              <details>
+                <summary>What happens if I go offline?</summary>
+                <p>
+                  Stay in the app and reconnect. Retry a pending upload if
+                  prompted. Don’t sign out or uninstall while your race is still
+                  syncing. If a local save fails, keep the app open and retry.
+                  Missing GPS samples are different from a delayed upload and
+                  may leave gaps.
                 </p>
               </details>
               <details>
@@ -241,7 +285,8 @@
                 <p>
                   A recorded finish may still need route, recording or host
                   review. Catchfire distinguishes recorded and final results.
-                  Live positions and gaps are estimates, not final standings.
+                  Pacer gaps estimate projected finish order, not the distance
+                  between runners or final standings.
                 </p>
               </details>
               <details>

@@ -19,12 +19,13 @@ function mount(root) {
     transfer = null,
     nodes = [];
   const icon = (name) =>
-    `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${name}" /></svg>`;
+    `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=pacer1#${name}" /></svg>`;
   scene.innerHTML = `
     <div class="chase-status"><span class="chase-clock"><span>Since first start</span><b data-clock>0:00</b></span>
-      <span class="chase-key"><img src="/assets/mark.png" width="20" height="20" alt="" />In front</span></div>
+      <span class="chase-key"><img src="/assets/mark.png" width="20" height="20" alt="" />Flame preview</span></div>
     <svg class="chase-course" role="img" aria-label="Fictional runners on the same five-kilometre route"></svg>
     <p class="chase-caption" data-outcome aria-live="polite" aria-atomic="true"></p>
+    <input type="range" min="0" step="1" value="0" aria-label="Replay time since first start" />
     <div class="chase-controls"><div class="transport">
       <button class="icon-button" data-play aria-label="Play race example" title="Play race example">${icon("play")}</button>
       <button class="icon-button" data-replay aria-label="Replay race example" title="Replay race example">${icon("rotate-ccw")}</button>
@@ -37,11 +38,13 @@ function mount(root) {
             "</a>"
       }</div>
     ${detailed ? '<div class="chase-results"><table><caption>Example finish order</caption><thead><tr><th scope="col">Place</th><th scope="col">Runner</th><th scope="col">Run time</th><th scope="col">Finish gap</th></tr></thead><tbody></tbody></table><p class="fine">Run time starts at each runner\'s own start. Finish gap is measured behind the winner.</p></div>' : ""}
-    <p class="example-note">Illustrative race. Fictional runners. The flame is coming soon to the app; today the live screen marks the Leader.</p>`;
+    <p class="example-note"><span class="soon-tag">Coming soon</span> The leader’s flame is a preview. Fictional race and runners.</p>`;
   const svg = scene.querySelector(".chase-course"),
     caption = scene.querySelector("[data-outcome]");
   const playButton = scene.querySelector("[data-play]"),
     clock = scene.querySelector("[data-clock]");
+  const timeline = scene.querySelector("input");
+  root.querySelector(".segmented").hidden = false;
   const NS = "http://www.w3.org/2000/svg";
   function element(tag, attrs, parent = svg, text) {
     const node = document.createElementNS(NS, tag);
@@ -158,6 +161,16 @@ function mount(root) {
     if (!geometry) return;
     const frame = exampleFrame(example, seconds);
     clock.textContent = durationLabel(seconds);
+    if (
+      timeline.getAttribute("aria-valuetext") !==
+      clock.textContent + " since first start"
+    ) {
+      timeline.value = String(Math.round(seconds));
+      timeline.setAttribute(
+        "aria-valuetext",
+        clock.textContent + " since first start",
+      );
+    }
     if (caption.textContent !== frame.caption) {
       caption.textContent = frame.caption;
       svg.setAttribute(
@@ -263,7 +276,7 @@ function mount(root) {
         .querySelector("use")
         .setAttribute(
           "href",
-          `/assets/icons.svg#${playing ? "pause" : "play"}`,
+          `/assets/icons.svg?v=pacer1#${playing ? "pause" : "play"}`,
         );
       if (!playing) transfer?.cancel();
     },
@@ -276,6 +289,7 @@ function mount(root) {
   function choose(mode) {
     playback.pause();
     example = createExample(mode);
+    timeline.max = String(example.end);
     seconds = 0;
     root
       .querySelectorAll("[data-mode]")
@@ -288,7 +302,7 @@ function mount(root) {
     root.querySelector("[data-explanation]").textContent =
       mode === "same"
         ? "Everyone starts together. Same route. First across wins."
-        : "Your pace sets your start. Same route. First across wins.";
+        : "Slower runners start first. First across the line wins.";
     if (detailed) {
       const chapters = scene.querySelector(".chase-chapters");
       chapters.replaceChildren();
@@ -315,6 +329,18 @@ function mount(root) {
       choose(button.dataset.mode);
     }),
   );
+  function beginSeek() {
+    autoPlayed = true;
+    if (playback.playing) playback.pause();
+  }
+  timeline.addEventListener("pointerdown", beginSeek);
+  timeline.addEventListener("keydown", (event) => {
+    if (/^(Arrow|Page|Home|End)/.test(event.key)) beginSeek();
+  });
+  timeline.addEventListener("input", () => {
+    autoPlayed = true;
+    seek(timeline.valueAsNumber);
+  });
   playButton.addEventListener("click", () => {
     autoPlayed = true;
     if (playback.playing) playback.pause();
@@ -336,7 +362,9 @@ function mount(root) {
   }
   const observer = new IntersectionObserver(
     (entries) => {
-      visible = entries.some((entry) => entry.isIntersecting);
+      visible = entries.some(
+        (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.4,
+      );
       if (!visible) playback.pause();
       else autoPlay();
     },

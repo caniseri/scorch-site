@@ -79,9 +79,27 @@ Keep the live pace in the alt text aligned with the preview (8:22/mi).
 Replace the Find and Race details illustrations when their matching app
 scenarios are ready. Keep the fictional-runner captions visible.
 
+### Pacer homepage
+
+- The two running photographs are generated campaign art, not photos of
+  participants. Keep the optimized WebP variants and check both portrait
+  and wide crops. No remote image, voice, analytics or location service.
+- The Pacer sprite is an illustration exported from the app's four stride
+  poses (QA 41 / 26, 1f62ac6). Its rows are Flame, Cobalt, Mint, Orchid and
+  two fictional opponents. Kit changes are local previews, not account edits.
+  Check pause during a pass, reduced motion and the keyboard controls.
+- The four pressure cues are the app's bundled synthetic A-D samples
+  (Kokoro-82M, af_heart, am_michael, bf_emma, bm_george). Start only on
+  request; verify successive selections, interruption and stop.
+- Compare the Routes page with the 14 non-test suggestions in cityCourses.
+  Check every city link, history changes and the all-cities fallback.
+  No user traces, route coordinate database or test-only routes are included.
+- The five screen plates on Home are a selectable walkthrough with a stacked
+  fallback. Confirm the correct picture is visible at every step.
+
 ### First-race steps
 
-Home and /invite/ share five lossless 1050 x 600 WebPs. Source: app preview
+The invitation guide uses five lossless 1050 x 600 WebPs. Source: app preview
 8d2f706, /?scenario=race-guide-picture&step=1&theme=dark&capture=1 through
 step=5 at 350 x 200 CSS px, 3x. The full set is under 55 KB. Limit the
 largest displayed width to 350 CSS px.
@@ -97,8 +115,8 @@ for clipped text, cut-off chart marks and extra map pins. Keep Home under
 The flame chase uses fictional runners and per-kilometre splits, not race
 predictions, GPS positions or a guarantee of equal finishes. It explains the
 leader; it does not advertise a shipped native flame-tracking feature. Every
-place the chase appears carries a "Coming soon" tag saying the app shows the
-Leader and estimated gaps today (Can's decision, 11 Dec 2026). The
+place the chase appears carries a "Coming soon" tag saying the leader flame
+is a preview only. Pacer uses projected finish gaps. The
 homepage has a compact replay; How It Works adds chapters and finish results.
 The flame changes only on a lead change and stays with the first finisher.
 Individual run times do not determine fair-start placing.
@@ -106,8 +124,7 @@ Individual run times do not determine fair-start placing.
 Check that both modes finish, replay resets, offscreen/hidden tabs pause,
 reduced motion disables autoplay, and chapter controls work by keyboard.
 The three names, colors and initials must stay constant across lead changes.
-No third-party scripts, artwork or fonts were added; the existing owned mark
-and site assets are reused. The provided flame-chase prototype informed the
+No third-party scripts or hosted fonts were added. The provided flame-chase prototype informed the
 fictional splits and sequence, not the page layout or embedded asset payloads.
 
 Unrestricted Same start does not
