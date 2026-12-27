@@ -40,7 +40,7 @@
   color: #bbb;
   font-size: 14px;
 }
-.access form > label {
+.access .beta-address {
   display: block;
   margin-top: 16px;
 }
@@ -84,13 +84,13 @@
   margin-top: 24px;
   width: 100%;
 }
-.closing .access .preview-only {
+.closing .access [data-preview] {
   margin: 0 0 18px;
   color: #ffad81;
   font-size: 14px;
   font-weight: 500;
 }
-#email-error {
+#beta-error {
   font-size: 14px;
   color: #ffad81;
 }
@@ -178,4 +178,59 @@
   .devices label {
     padding-inline: 10px;
   }
+}
+.access details {
+  margin-top: 8px;
+}
+.access summary,
+.access .direct-email {
+  color: #ddd;
+  font-size: 14px;
+  cursor: pointer;
+  padding-block: 11px;
+}
+.access details label {
+  display: block;
+  margin-bottom: 10px;
+}
+.access select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  margin-top: 6px;
+  padding: 10px;
+  color: white;
+  background: #191919;
+  border: 1px solid #767676;
+  border-radius: 8px;
+  min-height: 46px;
+}
+.closing .access #privacy-note {
+  font-size: 13px;
+  margin: 4px 0 0;
+  line-height: 1.5;
+  color: #d4d4d4;
+}
+.access #privacy-note a,
+.access .direct-email {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.access .direct-email {
+  display: block;
+  text-align: center;
+}
+.access button[disabled] {
+  opacity: 0.75;
+  cursor: progress;
+}
+.closing #beta-error:empty {
+  margin: 0;
+}
+.access .button {
+  margin-top: 16px;
+}
+.access fieldset,
+.access {
+  min-width: 0;
 }
