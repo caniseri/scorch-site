@@ -68,8 +68,8 @@
     <script src="/race-demo.mjs?v=pacer1" type="module"></script>
     <link rel="stylesheet" href="/duel.css" />
     <script type="module" src="/duel.mjs"></script>
-    <script type="module" src="/beta.mjs"></script>
-    <link rel="stylesheet" href="/beta.css" />
+    <script type="module" src="/beta.mjs?v=signup1"></script>
+    <link rel="stylesheet" href="/beta.css?v=signup1" />
     <link rel="stylesheet" href="/pacer.css?v=2" />
     <script src="/pacer.mjs?v=1" type="module"></script>
   </head>
@@ -88,9 +88,9 @@
         <div class="links" id="site-links">
           <a href="/demo/">How it works</a><a href="#race-day">Race day</a
           ><a href="/pilot-routes/">Routes</a><a href="/support/">Support</a
-          ><a class="links-cta" href="/#beta">Join the beta</a>
+          ><a class="links-cta" href="#beta">Join the beta</a>
         </div>
-        <a class="button primary nav-cta" href="/#beta"
+        <a class="button primary nav-cta" href="#beta"
           >Join the beta
           <svg class="icon" aria-hidden="true">
             <use href="/assets/icons.svg?v=pacer1#arrow-up-right" /></svg
@@ -403,7 +403,7 @@
             <h2 id="beta-title">Come run with us.</h2>
             <p class="lead">Free beta for iPhone and Android.</p>
             <p class="instructions">
-              Request a beta invitation by email. You’ll use TestFlight on
+              We send invitations by email. You’ll use TestFlight on
               iPhone or Google Play on Android.
             </p>
             <div class="actions" data-email>
@@ -424,77 +424,55 @@
               ></a>
             </div>
           </div>
-          <div class="access" hidden>
-            <p class="preview-only" id="privacy-note">
-              Local preview only. Nothing is sent or saved.
-            </p>
-            <form
-              autocomplete="off"
-              aria-label="Join the beta"
-              aria-describedby="privacy-note"
-            >
+          <div class="access" data-beta-intake hidden>
+            <p data-preview hidden>Local preview. No requests are sent.</p>
+            <form method="post" aria-label="Request a free beta invite" aria-describedby="privacy-note">
               <fieldset>
                 <legend>Which phone do you run with?</legend>
                 <div class="devices">
-                  <label
-                    ><input
-                      type="radio"
-                      name="platform"
-                      value="ios"
-                      required
-                    />iPhone</label
-                  >
-                  <label
-                    ><input
-                      type="radio"
-                      name="platform"
-                      value="android"
-                      required
-                    />Android</label
-                  >
+                  <label><input type="radio" name="platform" value="ios" required />iPhone</label>
+                  <label><input type="radio" name="platform" value="android" required />Android</label>
                 </div>
+                <label class="beta-address">Email
+                  <input type="email" name="email" autocomplete="email" required maxlength="254"
+                    placeholder="runner@example.com" autocapitalize="off" spellcheck="false" aria-describedby="beta-error" />
+                </label>
+                <label hidden aria-hidden="true">Leave blank<input type="text" name="company" autocomplete="off" tabindex="-1" /></label>
+                <details>
+                  <summary>How did you find us? (optional)</summary>
+                  <label data-source>Where did you see Catchfire?
+                    <select name="source">
+                      <option value="">Prefer not to say</option>
+                      <option value="instagram">Instagram</option>
+                      <option value="youtube">YouTube</option>
+                      <option value="friend">A friend</option>
+                      <option value="other">Somewhere else</option>
+                    </select>
+                  </label>
+                  <label>Which film did you see?
+                    <select name="video">
+                      <option value="">Skip or unsure</option>
+                      <option value="six_minutes">Six Minutes · 8:00 vs 8:06</option>
+                      <option value="fair_start">Fair Start · 29:45 vs 24:00</option>
+                      <option value="the_challenge">The Challenge · Fastest friend</option>
+                    </select>
+                  </label>
+                </details>
               </fieldset>
-              <label
-                >Email<input
-                  type="email"
-                  name="email"
-                  required
-                  maxlength="254"
-                  placeholder="runner@example.com"
-                  autocapitalize="off"
-                  spellcheck="false"
-                  aria-describedby="email-error"
-              /></label>
-              <span id="email-error" role="alert"></span>
-              <label
-                >City <small>(optional)</small
-                ><input
-                  type="text"
-                  name="city"
-                  maxlength="80"
-                  placeholder="Your city"
-              /></label>
-              <button class="button primary" type="submit">
-                Request access
-                <svg class="icon" aria-hidden="true">
-                  <use href="/assets/icons.svg?v=first5#arrow-right" />
-                </svg>
+              <p id="privacy-note">We use your email and phone choice for invites. Link tags and optional answers help measure signups. We keep requests for up to 90 days. <a href="/privacy/#beta-requests" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+              <p id="beta-error" tabindex="-1" role="alert"></p>
+              <button class="button primary" type="submit" aria-label="Request a free invite"><span>Request a free invite</span>
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=first5#arrow-right" /></svg>
               </button>
+              <a class="direct-email" href="mailto:support@catchfire.run?subject=Catchfire%20beta%20request">Or request by email</a>
             </form>
-            <div hidden data-received tabindex="-1">
+            <div hidden data-received tabindex="-1" role="status">
               <h3>
-                <svg class="icon" aria-hidden="true">
-                  <use href="/assets/icons.svg?v=first5#check" />
-                </svg>
-                Request preview
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=first5#check" /></svg>
+                Request received
               </h3>
-              <p data-next></p>
-              <button class="text-link" type="button" data-edit>
-                Try another request
-                <svg class="icon" aria-hidden="true">
-                  <use href="/assets/icons.svg?v=first5#rotate-ccw" />
-                </svg>
-              </button>
+              <p>Thanks for raising your hand. We’ll email you when a spot is available.</p>
+              <button class="text-link" type="button" data-edit>Use a different email</button>
             </div>
             <div class="share-tools">
               <button class="text-link" data-share type="button">
@@ -1024,7 +1002,7 @@
               <p class="label">Product</p>
               <a href="/demo/">How it works</a
               ><a href="/pilot-routes/">Routes</a
-              ><a href="/#beta">Join the beta</a>
+              ><a href="#beta">Join the beta</a>
             </nav>
             <nav aria-label="Support">
               <p class="signal">

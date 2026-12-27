@@ -104,12 +104,14 @@ scenarios are ready. Keep the fictional-runner captions visible.
   the other runner a 5:45 win. Check ties, swapping seeds, 10:00 and 60:00,
   malformed values, seek, pause, replay, reduced motion and backgrounding.
   The start times are illustrative. The other runner holds their recent pace.
-- The beta form is a localhost-only interaction preview. No request is sent;
-  no contact, preference or simulator input is persisted. Use synthetic data.
-  The live path remains the original email fallback. Before enabling actual
-  signup require approved retention/access, published privacy copy, a
-  separately reviewed intake endpoint, spam controls, expiry and error
-  handling tests. No credentials, enrollment, or invitation emails here.
+- On localhost, submitting the beta form must stay local. Confirm the email
+  fallback remains available with JS disabled. Verify both devices, errors,
+  timeouts, duplicate clicks, retry and confirmation only on stored requests.
+  Confirm that walking through a shared profile link leaves film attribution
+  optional and that a tagged link hides the unnecessary questions.
+- Maintain the published beta privacy notice, administrator-only access,
+  scheduled expiry within 90 days and spam controls. Review backend changes
+  separately. No credentials, enrollment or automatic invitation emails here.
 - Preview friends' links via Share or Copy. Use canonical public routes for
   beta invites; do not include contact details, race times or current location.
   Custom social cards are 1200 x 630. Regenerate via scripts/social-cards.mjs
